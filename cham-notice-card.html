@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>참교육태권도 단톡방·밴드 공지 이미지 제작기 v2.1</title>
+  <title>참교육태권도 단톡방·밴드 공지 이미지 제작기 v3.0</title>
   <style>
     :root {
-      --ink: #171717;
-      --ink-soft: #4B5563;
-      --paper: #F5F2EB;
+      --ink: #172030;
+      --ink-soft: #525B6C;
+      --navy: #1E3A5F;
       --surface: #FFFFFF;
-      --line: #D6D0C4;
+      --line: #D4CFC5;
       --stamp: #B82925;
     }
 
@@ -19,21 +19,21 @@
     body {
       margin: 0;
       font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
-      background: #EAE6DD;
+      background: #E7E3DB;
       color: var(--ink);
       word-break: keep-all;
     }
 
     .app {
       display: grid;
-      grid-template-columns: 390px 1fr;
+      grid-template-columns: 395px 1fr;
       min-height: 100vh;
     }
 
     .panel {
       background: var(--surface);
       border-right: 1px solid var(--line);
-      padding: 20px 20px 28px;
+      padding: 18px 18px 28px;
       overflow-y: auto;
       max-height: 100vh;
       position: sticky;
@@ -44,24 +44,13 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      padding-bottom: 12px;
+      padding-bottom: 10px;
       border-bottom: 2px solid var(--ink);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .panel-head h1 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .panel-head span {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--stamp);
-      letter-spacing: 0.04em;
-    }
+    .panel-head h1 { margin: 0; font-size: 15.5px; font-weight: 800; }
+    .panel-head span { font-size: 11px; font-weight: 800; color: var(--stamp); }
 
     .label {
       display: flex;
@@ -70,137 +59,124 @@
       font-size: 11.5px;
       font-weight: 800;
       color: var(--ink);
-      margin: 13px 0 6px;
-      letter-spacing: -0.01em;
+      margin: 12px 0 5px;
     }
 
-    .label-val {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--stamp);
-      font-variant-numeric: tabular-nums;
-    }
+    .label-val { font-size: 11px; font-weight: 700; color: var(--stamp); font-variant-numeric: tabular-nums; }
 
-    .grid-2 {
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+    .tpl-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 5px;
+      max-height: 185px;
+      overflow-y: auto;
+      padding: 4px;
+      border: 1px solid var(--line);
+      background: #FAF9F6;
+      border-radius: 3px;
     }
+
+    .tpl-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .tpl-btn.active {
+      border-color: var(--navy);
+      background: #EDF3FA;
+      color: var(--navy);
+    }
+
+    .tpl-dot { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
 
     .opt-btn {
       border: 1px solid var(--line);
       background: #FAF9F6;
       color: var(--ink);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       padding: 8px 6px;
       border-radius: 3px;
       cursor: pointer;
-      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
     }
 
     .opt-btn:hover { border-color: var(--ink); }
-
-    .opt-btn.active {
-      background: var(--ink);
-      color: #FFFFFF;
-      border-color: var(--ink);
-    }
+    .opt-btn.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
 
     input[type="text"], textarea {
       width: 100%;
       font-family: inherit;
-      font-size: 13px;
-      padding: 8px 10px;
+      font-size: 12.5px;
+      padding: 7px 9px;
       border: 1px solid var(--line);
       border-radius: 3px;
       background: #FFFFFF;
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.48;
     }
 
     textarea { resize: vertical; }
-    input:focus, textarea:focus { outline: none; border-color: var(--ink); }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--ink);
-      cursor: pointer;
-    }
+    input:focus, textarea:focus { outline: none; border-color: var(--navy); }
+    input[type="range"] { width: 100%; accent-color: var(--navy); cursor: pointer; }
 
     .photo-box {
       border: 1px solid var(--line);
       background: #FAF9F6;
-      padding: 10px;
+      padding: 9px;
       border-radius: 3px;
       display: grid;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .photo-btn-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 6px;
-    }
+    .photo-btn-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
 
     .btn-danger-mini {
       border: 1px solid #C83E37;
       background: #FFFFFF;
       color: #C83E37;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 8px 10px;
+      padding: 7px 9px;
       border-radius: 3px;
       cursor: pointer;
-    }
-
-    .btn-danger-mini:hover {
-      background: #C83E37;
-      color: #FFFFFF;
     }
 
     .hidden { display: none; }
 
     .actions {
-      margin-top: 16px;
-      padding-top: 14px;
+      margin-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--line);
       display: grid;
-      gap: 8px;
+      gap: 7px;
     }
 
     .btn-main {
-      background: var(--ink);
+      background: var(--navy);
       color: #FFFFFF;
       border: none;
       border-radius: 3px;
-      padding: 13px 14px;
+      padding: 12px 14px;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
-    }
-
-    .btn-main:hover { background: #2D2D2D; }
-
-    .btn-sub-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
     }
 
     .btn-sub {
@@ -208,49 +184,33 @@
       color: var(--ink);
       border: 1.5px solid var(--ink);
       border-radius: 3px;
-      padding: 10px 8px;
+      padding: 9px 8px;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .btn-sub:hover { background: #F5F2EB; }
-
-    .footnote {
-      margin-top: 10px;
-      font-size: 11px;
-      color: var(--ink-soft);
-      line-height: 1.5;
-    }
+    .footnote { margin-top: 8px; font-size: 11px; color: var(--ink-soft); line-height: 1.48; }
 
     .stage {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 24px;
-      gap: 12px;
+      padding: 26px 20px;
+      gap: 10px;
     }
 
     .canvas-frame {
       background: #FFFFFF;
-      box-shadow: 0 14px 36px rgba(23, 23, 23, 0.14);
+      box-shadow: 0 14px 36px rgba(23, 32, 48, 0.14);
       line-height: 0;
       max-width: 100%;
     }
 
-    #previewCanvas {
-      display: block;
-      width: min(520px, 100%);
-      height: auto;
-    }
-
-    .stage-meta {
-      font-size: 11.5px;
-      color: var(--ink-soft);
-      font-weight: 600;
-    }
+    #previewCanvas { display: block; width: min(520px, 100%); height: auto; }
+    .stage-meta { font-size: 11.5px; color: var(--ink-soft); font-weight: 600; }
 
     .toast {
       position: fixed;
@@ -274,7 +234,7 @@
     @media (max-width: 920px) {
       .app { grid-template-columns: 1fr; }
       .panel { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--line); }
-      .stage { padding: 18px 14px 32px; }
+      .stage { padding: 16px 12px 30px; }
     }
   </style>
 </head>
@@ -283,27 +243,16 @@
     <aside class="panel">
       <div class="panel-head">
         <h1>참교육태권도 공지 제작기</h1>
-        <span>v2.1 · PHOTO</span>
+        <span>v3.0 · 10종 템플릿</span>
       </div>
 
-      <span class="label">1. 상황별 문구 불러오기</span>
+      <span class="label">1. 용도별 템플릿 10종 (브랜드 통일)</span>
+      <div class="tpl-grid" id="tplGrid"></div>
+
+      <span class="label">2. 이미지 비율</span>
       <div class="grid-2">
-        <button type="button" class="opt-btn" data-preset="urgent">긴급 휴관</button>
-        <button type="button" class="opt-btn" data-preset="exam">승급심사 안내</button>
-        <button type="button" class="opt-btn" data-preset="bus">차량 시간 변경</button>
-        <button type="button" class="opt-btn" data-preset="camp">특강·체험 준비물</button>
-      </div>
-
-      <span class="label">2. 이미지 비율 &amp; 스타일</span>
-      <div class="grid-2" style="margin-bottom:6px;">
         <button type="button" class="opt-btn active" data-ratio="square">1:1 카톡 단톡방</button>
         <button type="button" class="opt-btn" data-ratio="portrait">4:5 밴드·인스타</button>
-      </div>
-      <div class="grid-4">
-        <button type="button" class="opt-btn active" data-theme="hanji">한지</button>
-        <button type="button" class="opt-btn" data-theme="ink">먹색</button>
-        <button type="button" class="opt-btn" data-theme="press">호외</button>
-        <button type="button" class="opt-btn" data-theme="gallery">화이트</button>
       </div>
 
       <span class="label">
@@ -319,18 +268,27 @@
         <button type="button" class="opt-btn" data-weight="heavy">아주 굵게</button>
       </div>
 
-      <span class="label">5. 사진 추가 (선택)</span>
+      <span class="label">5. 사진 추가 및 잘림 조절 (선택)</span>
       <div class="photo-box">
         <div class="photo-btn-row">
           <button type="button" class="opt-btn" id="btnPickPhoto">사진 불러오기 (도장·행사 사진)</button>
           <button type="button" class="btn-danger-mini hidden" id="btnClearPhoto">제거</button>
         </div>
         <input id="inPhotoFile" type="file" accept="image/*" class="hidden" />
-        <div id="photoSizeWrap" class="hidden">
+        <div id="photoSizeWrap" class="hidden" style="display:grid; gap:6px;">
           <div class="grid-3">
-            <button type="button" class="opt-btn" data-photosize="sm">사진 작게</button>
-            <button type="button" class="opt-btn active" data-photosize="md">사진 보통</button>
-            <button type="button" class="opt-btn" data-photosize="lg">사진 크게</button>
+            <button type="button" class="opt-btn" data-photosize="sm">작게</button>
+            <button type="button" class="opt-btn active" data-photosize="md">보통</button>
+            <button type="button" class="opt-btn" data-photosize="lg">크게</button>
+          </div>
+          <div class="grid-2">
+            <button type="button" class="opt-btn active" data-photofit="cover">꽉 채우기</button>
+            <button type="button" class="opt-btn" data-photofit="contain">잘림 없이 전체</button>
+          </div>
+          <div class="grid-3">
+            <button type="button" class="opt-btn active" data-photopos="top">위쪽(얼굴)</button>
+            <button type="button" class="opt-btn" data-photopos="center">가운데</button>
+            <button type="button" class="opt-btn" data-photopos="bottom">아래쪽</button>
           </div>
         </div>
       </div>
@@ -341,10 +299,10 @@
         <input id="inDate" type="text" />
       </div>
 
-      <span class="label">7. 제목 (줄바꿈으로 2줄 정리 권장)</span>
+      <span class="label">7. 제목 (줄바꿈 2줄 권장)</span>
       <textarea id="inTitle" rows="2"></textarea>
 
-      <span class="label">8. 핵심 일정·요약 (한 줄 강조)</span>
+      <span class="label">8. 핵심 요약 (일시·장소)</span>
       <input id="inSummary" type="text" />
 
       <span class="label">9. 안내 내용 (한 줄에 하나씩)</span>
@@ -358,14 +316,14 @@
 
       <div class="actions">
         <button type="button" class="btn-main" id="btnDownload">고해상도 PNG 저장 (1080px)</button>
-        <div class="btn-sub-row">
+        <div class="grid-2">
           <button type="button" class="btn-sub" id="btnShare">모바일 공유/저장</button>
           <button type="button" class="btn-sub" id="btnCopy">클립보드 복사</button>
         </div>
       </div>
 
       <p class="footnote">
-        ※ 핸드폰(아이폰·갤럭시)에서는 <strong>모바일 공유/저장</strong> 버튼을 누르면 사진첩 저장이나 카톡 바로 전송이 더욱 편합니다.
+        ※ 10가지 용도별 템플릿 모두 참교육태권도 통일 브랜드를 유지하며, 제목·날짜·사진을 자유롭게 바꿀 수 있습니다.
       </p>
     </aside>
 
@@ -381,7 +339,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'cham_tkd_notice_v21';
+      const STORAGE_KEY = 'cham_tkd_notice_v30';
 
       const WEIGHT_MAP = {
         normal: { title: 700, summary: 600, body: 400, kicker: 700 },
@@ -391,91 +349,92 @@
 
       const PHOTO_HEIGHT = {
         square: { sm: 210, md: 270, lg: 340 },
-        portrait: { sm: 280, md: 380, lg: 490 }
+        portrait: { sm: 290, md: 390, lg: 500 }
       };
 
-      const THEMES = {
-        hanji: {
-          bg: '#F6F2EA', frame: '#1B1B1B', rule: '#C9C1B2',
-          kicker: '#B82925', title: '#161616',
-          summaryBg: '#EAE3D5', summaryText: '#161616',
-          body: '#262626', bullet: '#B82925', footer: '#57534E',
-          stampBg: '#B82925', stampText: '#F6F2EA', topBand: null
+      const TEMPLATES = [
+        {
+          id: 'winter', name: '01. 겨울방학 특강', accent: '#1E3A5F', bg: '#F4F7FB', soft: '#E2ECF7',
+          kicker: '행사 안내', date: '12월 26일(토) ~ 1월 30일(토)',
+          title: '겨울방학\n특강 안내드려요',
+          summary: '줄넘기 급수반 · 발차기 특훈 · 인성 레크리에이션',
+          lines: '함께하는 겨울, 우리 아이들의 더 특별한 성장을 준비했어요.\n도복과 이름 적은 개인 물병, 여벌 양말을 챙겨 주세요.\n참가 신청은 이번 주 토요일까지 문자로 알려 주세요.'
         },
-        ink: {
-          bg: '#141C2B', frame: '#C9A45C', rule: '#32415C',
-          kicker: '#E0BE74', title: '#F7F4EE',
-          summaryBg: '#1F2B42', summaryText: '#F7F4EE',
-          body: '#E2E8F0', bullet: '#E0BE74', footer: '#94A3B8',
-          stampBg: '#B82925', stampText: '#FFFFFF', topBand: null
+        {
+          id: 'camp', name: '02. 1박 2일 합숙', accent: '#2E6244', bg: '#F4F8F5', soft: '#E3EFE7',
+          kicker: '체험학습', date: '12월 19일(토) ~ 20일(일)',
+          title: '1박 2일 겨울 합숙\n안내드려요',
+          summary: '12월 19일(토) 오후 6시 집결 · 다음날 오전 9시 30분 해산',
+          lines: '친구들과 하룻밤을 함께 보내며 협동심과 자립심을 키워요.\n침낭(이불), 세면도구, 잠옷, 여벌 양말을 가방에 챙겨 주세요.\n알레르기나 복용 약이 있으면 꼭 미리 문자 부탁드려요.'
         },
-        press: {
-          bg: '#FAF8F4', frame: '#18181B', rule: '#D4CFC5',
-          kicker: '#FFFFFF', title: '#141414',
-          summaryBg: '#18181B', summaryText: '#FAF8F4',
-          body: '#27272A', bullet: '#B82925', footer: '#52525B',
-          stampBg: '#B82925', stampText: '#FFFFFF', topBand: '#B82925'
+        {
+          id: 'schedule', name: '03. 월간 주요일정', accent: '#255084', bg: '#F6F8FC', soft: '#E5EEF9',
+          kicker: '12월 일정', date: '2026년 12월',
+          title: '12월 참교육태권도\n주요 일정 안내',
+          summary: '12/18 정기 승급심사 · 12/24 파티 · 12/25 성탄절 휴관',
+          lines: '12월 18일(금) 각 수련부 정규 시간에 승급심사를 진행해요.\n12월 25일(금) 성탄절은 휴관이며 차량 운행이 없어요.\n항상 믿고 맡겨 주시는 학부모님께 감사드려요.'
         },
-        gallery: {
-          bg: '#FFFFFF', frame: '#141414', rule: '#D4D4D8',
-          kicker: '#1D4E89', title: '#111111',
-          summaryBg: '#F4F4F5', summaryText: '#111111',
-          body: '#27272A', bullet: '#1D4E89', footer: '#52525B',
-          stampBg: '#B82925', stampText: '#FFFFFF', topBand: null
+        {
+          id: 'character', name: '04. 인성교육 메시지', accent: '#7A5638', bg: '#F8F4EE', soft: '#EDE4D7',
+          kicker: '인성교육', date: '이달의 인성 주제',
+          title: '나를 믿어주는\n한 사람',
+          summary: '작은 용기가 우리 아이의 더 큰 성장을 만듭니다',
+          lines: '이달에는 감사 인사하기와 내 물건 스스로 정리하기를 실천해요.\n집에서도 아이가 스스로 해냈을 때 따뜻한 칭찬 한마디 건네 주세요.\n바른 인성으로 자라도록 도장에서도 정성껏 지도할게요.'
+        },
+        {
+          id: 'party', name: '05. 크리스마스·파티', accent: '#B82925', bg: '#FCF6F5', soft: '#F6E2E0',
+          kicker: '이벤트', date: '12월 24일(목)',
+          title: '크리스마스 파티\n함께 즐겨요',
+          summary: '12월 24일(목) 오후 2시 ~ 4시 · 도장 본관',
+          lines: '한 해 동안 열심히 수련한 제자들을 위해 신나는 파티를 열어요.\n활동하기 편한 자유복(빨강·초록 포인트 환영)으로 보내 주세요.\n간식 알레르기가 있다면 미리 문자로 알려 주세요.'
+        },
+        {
+          id: 'supplies', name: '06. 준비물 안내', accent: '#1D4E89', bg: '#F5F8FB', soft: '#E3EEF8',
+          kicker: '준비물 안내', date: '수련 전 체크',
+          title: '안전한 수련을 위한\n준비물 안내드려요',
+          summary: '도복 · 현재 띠 · 이름 적은 개인 물병 · 땀 수건',
+          lines: '겨울철에는 땀이 식지 않게 도복 안에 얇은 내복을 입혀 주세요.\n발차기하다 다치지 않게 손·발톱만 미리 정리해 주세요.\n분실 방지를 위해 물병과 도복 깃에 이름을 적어 주시면 좋아요.'
+        },
+        {
+          id: 'recruit', name: '07. 신규회원 모집', accent: '#1E3A5F', bg: '#F7F4EC', soft: '#EAE2CE',
+          kicker: '신규 모집', date: '상시 상담·체험',
+          title: '참교육태권도\n신규 수련생 모집',
+          summary: '유치부 · 초등부 · 중등부 | 1회 무료 체험 수업 가능',
+          lines: '대한태권도협회 강사 관장님과 전공 사범님이 직접 지도해요.\n밀양 삼문동·미리벌초·푸르지오·리베라움 안전 차량을 운행해요.\n체험 수업과 시간표 상담은 편하게 전화·문자 주세요.'
+        },
+        {
+          id: 'notice', name: '08. 긴급·일반 공지', accent: '#B82925', bg: '#FAF8F4', soft: '#EAE4DA',
+          kicker: '공지사항', date: '학부모님 안내',
+          title: '차량 시간 및\n도장 운영 공지드려요',
+          summary: '푸르지오 · 리베라움 방면 5분 앞당겨 출발',
+          lines: '학교 하교 시간 조정으로 이번 주부터 차량 시간을 소폭 조정했어요.\n타고 내리는 위치는 그대로이며 5분만 일찍 나와 기다려 주세요.\n결석이나 변동 사항은 수업 30분 전까지 문자 부탁드려요.'
+        },
+        {
+          id: 'sportsday', name: '09. 태권도장 운동회', accent: '#C84B31', bg: '#FCF7F4', soft: '#F6E5DC',
+          kicker: '체육행사', date: '12월 20일(일)',
+          title: '함께 달리는\n태권도장 운동회',
+          summary: '오전 10시 ~ 오후 1시 · 청백전 · 장애물 릴레이',
+          lines: '친구들과 땀 흘리며 협동심과 응원의 즐거움을 느껴요.\n편한 운동복과 개인 물병을 챙겨 오전 9시 50분까지 모여 주세요.\n참가한 모든 아이들에게 간식과 기념 선물을 드려요.'
+        },
+        {
+          id: 'vision', name: '10. 연간 교육방향', accent: '#1F5C4E', bg: '#F4F8F7', soft: '#E1EFEA',
+          kicker: '연간 계획', date: '2027 교육방향',
+          title: '더 바르게, 더 건강하게\n2027 교육방향',
+          summary: '품·단 취득 · 인성교육 강화 · 기초 체력 향상',
+          lines: '기본동작·품새·줄넘기를 아이 눈높이에 맞춰 체계적으로 지도해요.\n매달 인성 교육 주제로 예절과 스스로 정리하는 습관을 키워요.\n새해에도 우리 아이들이 즐겁게 성장하도록 정성을 다할게요.'
         }
-      };
-
-      const PRESETS = {
-        urgent: {
-          theme: 'press',
-          kicker: '긴급 안내',
-          date: '2026. 12. 09 (수)',
-          title: '기상 악화로 오늘 하루\n임시 휴관합니다',
-          summary: '전 수련부 휴관 · 오늘 차량 운행 없음',
-          lines: '눈길에 우리 아이들 등·하원이 위험해 보여 부득이하게 휴관을 결정했어요.\n오늘 빠진 수업은 보강 일정을 잡아서 내일 다시 안내드릴게요.\n집에서 따뜻하게 쉬고 내일 건강한 얼굴로 만나요.',
-          brand: '밀양 삼문동 참교육태권도',
-          phone: '055-000-0000'
-        },
-        exam: {
-          theme: 'hanji',
-          kicker: '정기 승급심사',
-          date: '2026. 12. 18 (금)',
-          title: '12월 정기 승급심사\n준비사항 알려드려요',
-          summary: '12월 18일(금) 각 수련부 평소 시간 진행',
-          lines: '심사 날에는 도복과 현재 띠를 꼭 챙겨 입혀 보내 주세요.\n발차기하다 다치지 않게 손·발톱만 미리 깎아 주시면 좋아요.\n우리 제자들이 자신 있게 기합 넣을 수 있게 집에서도 응원해 주세요.',
-          brand: '밀양 삼문동 참교육태권도',
-          phone: '055-000-0000'
-        },
-        bus: {
-          theme: 'gallery',
-          kicker: '차량 운행 안내',
-          date: '이번 주 적용',
-          title: '하원 차량 시간이\n5분 앞당겨집니다',
-          summary: '푸르지오 · 리베라움 방면 5분 조기 출발',
-          lines: '학교 하교 시간이 조금 바뀌어서 차량 시간표를 조정했어요.\n타고 내리는 자리는 그대로이고, 5분만 일찍 나와 기다려 주세요.\n결석이나 시간 변동은 수업 30분 전까지 편하게 문자 주세요.',
-          brand: '밀양 삼문동 참교육태권도',
-          phone: '055-000-0000'
-        },
-        camp: {
-          theme: 'ink',
-          kicker: '겨울방학 특강',
-          date: '2026. 12. 26 (토)',
-          title: '겨울방학 체험학습\n준비물 체크해 주세요',
-          summary: '오전 9시 30분 도장 앞 집결 · 오후 3시 30분 해산',
-          lines: '움직이기 편한 운동복과 운동화, 여벌 양말 하나 챙겨 주세요.\n이름 적은 개인 물병을 가방에 넣어 보내 주시면 좋아요.\n활동 사진은 틈틈이 찍어서 네이버 밴드에 바로 올려 드릴게요.',
-          brand: '밀양 삼문동 참교육태권도',
-          phone: '055-000-0000'
-        }
-      };
+      ];
 
       const $ = (id) => document.getElementById(id);
 
       const state = {
+        tplId: 'winter',
         ratio: 'square',
-        theme: 'hanji',
         weight: 'bold',
         fontScale: 100,
         photoSize: 'md',
+        photoFit: 'cover',
+        photoPos: 'top',
         photoImg: null
       };
 
@@ -501,39 +460,57 @@
         showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
       }
 
+      function getTpl() {
+        return TEMPLATES.find((t) => t.id === state.tplId) || TEMPLATES[0];
+      }
+
+      function buildTemplates() {
+        const grid = $('tplGrid');
+        grid.innerHTML = '';
+        TEMPLATES.forEach((tpl) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tpl-btn';
+          btn.dataset.tpl = tpl.id;
+          const dot = document.createElement('span');
+          dot.className = 'tpl-dot';
+          dot.style.background = tpl.accent;
+          const txt = document.createElement('span');
+          txt.textContent = tpl.name;
+          btn.appendChild(dot);
+          btn.appendChild(txt);
+          btn.addEventListener('click', () => {
+            state.tplId = tpl.id;
+            inputs.kicker.value = tpl.kicker;
+            inputs.date.value = tpl.date;
+            inputs.title.value = tpl.title;
+            inputs.summary.value = tpl.summary;
+            inputs.lines.value = tpl.lines;
+            syncButtons();
+            draw();
+            showToast(`'${tpl.name}' 템플릿을 적용했습니다.`);
+          });
+          grid.appendChild(btn);
+        });
+      }
+
       function getFont(weight, size) {
         return `${weight} ${size}px "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif`;
       }
 
       function wrapKorean(context, text, maxWidth) {
-        const paragraphs = String(text || '').split('\n');
         const out = [];
-        paragraphs.forEach((para) => {
+        String(text || '').split('\n').forEach((para) => {
           const trimmed = para.trim();
           if (!trimmed) return;
-          const words = trimmed.split(' ');
           let line = '';
-          for (let i = 0; i < words.length; i++) {
-            const word = words[i];
+          for (const word of trimmed.split(' ')) {
             const test = line ? `${line} ${word}` : word;
             if (context.measureText(test).width <= maxWidth) {
               line = test;
             } else {
               if (line) out.push(line);
-              if (context.measureText(word).width > maxWidth) {
-                let chunk = '';
-                for (const ch of word) {
-                  if (context.measureText(chunk + ch).width > maxWidth && chunk) {
-                    out.push(chunk);
-                    chunk = ch;
-                  } else {
-                    chunk += ch;
-                  }
-                }
-                line = chunk;
-              } else {
-                line = word;
-              }
+              line = word;
             }
           }
           if (line) out.push(line);
@@ -541,45 +518,48 @@
         return out;
       }
 
-      function drawCoverImage(img, x, y, w, h, borderColor) {
+      function drawPhoto(img, x, y, w, h, borderColor) {
         ctx.save();
+        ctx.fillStyle = '#F2EFE9';
+        ctx.fillRect(x, y, w, h);
         ctx.beginPath();
         ctx.rect(x, y, w, h);
         ctx.clip();
 
-        const imgRatio = img.width / img.height;
-        const boxRatio = w / h;
-        let dw = w;
-        let dh = h;
-        let dx = x;
-        let dy = y;
+        const imgR = img.width / img.height;
+        const boxR = w / h;
+        let dw = w, dh = h, dx = x, dy = y;
+        const yAlign = state.photoPos === 'top' ? 0.18 : (state.photoPos === 'bottom' ? 0.82 : 0.5);
 
-        if (imgRatio > boxRatio) {
-          dh = h;
-          dw = h * imgRatio;
-          dx = x - (dw - w) / 2;
+        if (state.photoFit === 'contain') {
+          if (imgR > boxR) {
+            dw = w; dh = w / imgR; dy = y + (h - dh) / 2;
+          } else {
+            dh = h; dw = h * imgR; dx = x + (w - dw) / 2;
+          }
         } else {
-          dw = w;
-          dh = w / imgRatio;
-          dy = y - (dh - h) / 2;
+          if (imgR > boxR) {
+            dh = h; dw = h * imgR; dx = x - (dw - w) / 2;
+          } else {
+            dw = w; dh = w / imgR; dy = y - (dh - h) * yAlign;
+          }
         }
-
         ctx.drawImage(img, dx, dy, dw, dh);
         ctx.restore();
 
         ctx.strokeStyle = borderColor;
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 3;
         ctx.strokeRect(x, y, w, h);
       }
 
-      function drawStamp(x, y, size, bg, fg) {
+      function drawStamp(x, y, size) {
         ctx.save();
-        ctx.fillStyle = bg;
+        ctx.fillStyle = '#B82925';
         ctx.fillRect(x, y, size, size);
-        ctx.strokeStyle = fg;
+        ctx.strokeStyle = '#FFFFFF';
         ctx.lineWidth = 2;
         ctx.strokeRect(x + 4, y + 4, size - 8, size - 8);
-        ctx.fillStyle = fg;
+        ctx.fillStyle = '#FFFFFF';
         ctx.font = getFont(900, Math.round(size * 0.34));
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -588,9 +568,28 @@
         ctx.restore();
       }
 
+      function readForm() {
+        return {
+          tplId: state.tplId,
+          ratio: state.ratio,
+          weight: state.weight,
+          fontScale: Number(inputs.fontScale.value) || 100,
+          photoSize: state.photoSize,
+          photoFit: state.photoFit,
+          photoPos: state.photoPos,
+          kicker: inputs.kicker.value,
+          date: inputs.date.value,
+          title: inputs.title.value,
+          summary: inputs.summary.value,
+          lines: inputs.lines.value,
+          brand: inputs.brand.value,
+          phone: inputs.phone.value
+        };
+      }
+
       function draw() {
         const s = readForm();
-        const t = THEMES[s.theme] || THEMES.hanji;
+        const tpl = getTpl();
         const wMap = WEIGHT_MAP[s.weight] || WEIGHT_MAP.bold;
         const scale = (Number(s.fontScale) || 100) / 100;
         const W = 1080;
@@ -605,160 +604,128 @@
           ? '1080 × 1350 px · 네이버 밴드 · 인스타 권장 비율'
           : '1080 × 1080 px · 카톡 단톡방 권장 비율';
 
-        ctx.fillStyle = t.bg;
+        // 바탕
+        ctx.fillStyle = tpl.bg;
         ctx.fillRect(0, 0, W, H);
 
+        // 통일된 참교육태권도 상단 브랜드 띠
+        ctx.fillStyle = tpl.accent;
+        ctx.fillRect(0, 0, W, 92);
+
         const pad = 54;
-        ctx.strokeStyle = t.frame;
-        ctx.lineWidth = 3;
-        ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
-
-        ctx.strokeStyle = t.rule;
-        ctx.lineWidth = 1;
-        ctx.strokeRect(pad + 10, pad + 10, W - (pad + 10) * 2, H - (pad + 10) * 2);
-
-        const innerX = pad + 52;
+        const innerX = pad + 34;
         const innerW = W - innerX * 2;
-        let y = pad + 52;
 
-        // 상단 매스트헤드
-        if (t.topBand) {
-          ctx.fillStyle = t.topBand;
-          ctx.fillRect(pad + 10, pad + 10, W - (pad + 10) * 2, 72);
-          ctx.fillStyle = t.kicker;
-          ctx.font = getFont(wMap.kicker, 27);
-          ctx.textAlign = 'left';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(s.kicker, innerX, pad + 46);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = getFont(wMap.kicker, 27);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(s.kicker, innerX, 46);
 
-          ctx.textAlign = 'right';
-          ctx.font = getFont(600, 24);
-          ctx.fillText(s.date, W - innerX, pad + 46);
-          y = pad + 118;
-        } else {
-          ctx.fillStyle = t.kicker;
-          ctx.font = getFont(wMap.kicker, 26);
-          ctx.textAlign = 'left';
-          ctx.textBaseline = 'top';
-          ctx.fillText(s.kicker, innerX, y);
+        ctx.font = getFont(600, 24);
+        ctx.textAlign = 'right';
+        ctx.fillText(s.date, W - innerX, 46);
 
-          ctx.fillStyle = t.footer;
-          ctx.font = getFont(600, 23);
-          ctx.textAlign = 'right';
-          ctx.fillText(s.date, W - innerX, y + 2);
+        // 내부 인쇄 프레임
+        ctx.strokeStyle = tpl.accent;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(pad, 114, W - pad * 2, H - 208);
 
-          y += 42;
-          ctx.strokeStyle = t.frame;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(innerX, y);
-          ctx.lineTo(W - innerX, y);
-          ctx.stroke();
-          y += 34;
-        }
+        let y = 148;
+        const hasPhoto = Boolean(state.photoImg);
 
         // 제목
-        const hasPhoto = Boolean(state.photoImg);
         const baseTitle = hasPhoto
-          ? (s.ratio === 'portrait' ? 62 : 54)
-          : (s.ratio === 'portrait' ? 74 : 66);
+          ? (s.ratio === 'portrait' ? 60 : 52)
+          : (s.ratio === 'portrait' ? 74 : 64);
         const titleSize = Math.round(baseTitle * scale);
-        ctx.fillStyle = t.title;
+        ctx.fillStyle = '#172030';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
         ctx.font = getFont(wMap.title, titleSize);
-        const titleLines = wrapKorean(ctx, s.title, innerW);
-        titleLines.slice(0, 3).forEach((line) => {
-          ctx.fillText(line, innerX, y);
-          y += Math.round(titleSize * 1.22);
+        wrapKorean(ctx, s.title, innerW).slice(0, 3).forEach((ln) => {
+          ctx.fillText(ln, innerX, y);
+          y += Math.round(titleSize * 1.24);
         });
-
-        y += 16;
+        y += 14;
 
         // 핵심 요약 바
         if (s.summary.trim()) {
-          const sumSize = Math.round((hasPhoto ? 27 : 30) * scale);
+          const sumSize = Math.round((hasPhoto ? 26 : 29) * scale);
           ctx.font = getFont(wMap.summary, sumSize);
-          const sumLines = wrapKorean(ctx, s.summary, innerW - 52);
+          const sumLines = wrapKorean(ctx, s.summary, innerW - 48);
           const sumStep = Math.round(sumSize * 1.38);
-          const boxH = Math.max(64, sumLines.length * sumStep + 28);
-          ctx.fillStyle = t.summaryBg;
-          ctx.fillRect(innerX, y, innerW, boxH);
+          const boxH = Math.max(62, sumLines.length * sumStep + 26);
 
-          ctx.fillStyle = t.summaryText;
-          ctx.textBaseline = 'top';
-          let sy = y + 17;
+          ctx.fillStyle = tpl.soft;
+          ctx.fillRect(innerX, y, innerW, boxH);
+          ctx.fillStyle = tpl.accent;
+          ctx.fillRect(innerX, y, 8, boxH);
+
+          ctx.fillStyle = '#172030';
+          let sy = y + 16;
           sumLines.forEach((sl) => {
             ctx.fillText(sl, innerX + 26, sy);
             sy += sumStep;
           });
-          y += boxH + (hasPhoto ? 24 : 36);
+          y += boxH + (hasPhoto ? 22 : 34);
         }
 
-        // 사진 영역 (업로드 시)
+        // 사진 영역
         if (hasPhoto) {
-          const photoH = PHOTO_HEIGHT[s.ratio][state.photoSize] || 270;
-          drawCoverImage(state.photoImg, innerX, y, innerW, photoH, t.frame);
-          y += photoH + 26;
+          const ph = PHOTO_HEIGHT[s.ratio][state.photoSize] || 270;
+          drawPhoto(state.photoImg, innerX, y, innerW, ph, tpl.accent);
+          y += ph + 24;
         }
 
         // 본문 안내 항목
         const items = s.lines.split('\n').map((l) => l.trim()).filter(Boolean);
         const baseBody = hasPhoto
-          ? (s.ratio === 'portrait' ? 30 : 27)
-          : (s.ratio === 'portrait' ? 34 : 31);
+          ? (s.ratio === 'portrait' ? 29 : 26)
+          : (s.ratio === 'portrait' ? 33 : 30);
         const bodySize = Math.round(baseBody * scale);
         const lineStep = Math.round(bodySize * 1.46);
-        const footerTop = H - pad - 114;
+        const limitY = H - 120;
 
         ctx.font = getFont(wMap.body, bodySize);
         items.forEach((item, idx) => {
-          if (y > footerTop - 32) return;
-          const wrapped = wrapKorean(ctx, item, innerW - 42);
-          ctx.fillStyle = t.bullet;
+          if (y > limitY - 30) return;
+          const wrapped = wrapKorean(ctx, item, innerW - 40);
+          ctx.fillStyle = tpl.accent;
           ctx.fillRect(innerX, y + Math.round(bodySize * 0.36), 11, 11);
 
-          ctx.fillStyle = t.body;
+          ctx.fillStyle = '#222834';
           wrapped.forEach((wl) => {
-            if (y <= footerTop - 28) {
-              ctx.fillText(wl, innerX + 32, y);
+            if (y <= limitY - 26) {
+              ctx.fillText(wl, innerX + 30, y);
               y += lineStep;
             }
           });
 
-          if (idx < items.length - 1 && y < footerTop - 26) {
+          if (idx < items.length - 1 && y < limitY - 26) {
             y += 8;
-            ctx.strokeStyle = t.rule;
+            ctx.strokeStyle = '#D4CFC5';
             ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(innerX, y);
-            ctx.lineTo(W - innerX, y);
-            ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(innerX, y); ctx.lineTo(W - innerX, y); ctx.stroke();
             y += 16;
           }
         });
 
-        // 하단 푸터 + 전통 인장
-        const fy = H - pad - 94;
-        ctx.strokeStyle = t.frame;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(innerX, fy);
-        ctx.lineTo(W - innerX, fy);
-        ctx.stroke();
+        // 하단 통일 참교육태권도 브랜드 푸터 바
+        ctx.fillStyle = '#1E3A5F';
+        ctx.fillRect(0, H - 84, W, 84);
 
-        ctx.fillStyle = t.title;
+        ctx.fillStyle = '#FFFFFF';
         ctx.font = getFont(800, 26);
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
-        ctx.fillText(s.brand, innerX, fy + 38);
+        ctx.fillText(s.brand, innerX, H - 42);
 
-        ctx.fillStyle = t.footer;
         ctx.font = getFont(600, 23);
         ctx.textAlign = 'right';
-        ctx.fillText(s.phone, W - innerX - 64, fy + 38);
+        ctx.fillText(s.phone, W - innerX - 60, H - 42);
 
-        drawStamp(W - innerX - 48, fy + 14, 48, t.stampBg, t.stampText);
+        drawStamp(W - innerX - 44, H - 64, 44);
 
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
@@ -767,90 +734,29 @@
         }
       }
 
-      function readForm() {
-        return {
-          ratio: state.ratio,
-          theme: state.theme,
-          weight: state.weight,
-          fontScale: Number(inputs.fontScale.value) || 100,
-          photoSize: state.photoSize,
-          kicker: inputs.kicker.value,
-          date: inputs.date.value,
-          title: inputs.title.value,
-          summary: inputs.summary.value,
-          lines: inputs.lines.value,
-          brand: inputs.brand.value,
-          phone: inputs.phone.value
-        };
-      }
-
-      function applyForm(data) {
-        state.ratio = data.ratio || 'square';
-        state.theme = data.theme || 'hanji';
-        state.weight = data.weight || 'bold';
-        state.photoSize = data.photoSize || 'md';
-        inputs.fontScale.value = data.fontScale || 100;
-        inputs.kicker.value = data.kicker || '';
-        inputs.date.value = data.date || '';
-        inputs.title.value = data.title || '';
-        inputs.summary.value = data.summary || '';
-        inputs.lines.value = data.lines || '';
-        inputs.brand.value = data.brand || '';
-        inputs.phone.value = data.phone || '';
-        syncButtons();
-        draw();
-      }
-
       function syncButtons() {
-        document.querySelectorAll('[data-ratio]').forEach((b) => {
-          b.classList.toggle('active', b.dataset.ratio === state.ratio);
-        });
-        document.querySelectorAll('[data-theme]').forEach((b) => {
-          b.classList.toggle('active', b.dataset.theme === state.theme);
-        });
-        document.querySelectorAll('[data-weight]').forEach((b) => {
-          b.classList.toggle('active', b.dataset.weight === state.weight);
-        });
-        document.querySelectorAll('[data-photosize]').forEach((b) => {
-          b.classList.toggle('active', b.dataset.photosize === state.photoSize);
-        });
+        document.querySelectorAll('[data-tpl]').forEach((b) => b.classList.toggle('active', b.dataset.tpl === state.tplId));
+        document.querySelectorAll('[data-ratio]').forEach((b) => b.classList.toggle('active', b.dataset.ratio === state.ratio));
+        document.querySelectorAll('[data-weight]').forEach((b) => b.classList.toggle('active', b.dataset.weight === state.weight));
+        document.querySelectorAll('[data-photosize]').forEach((b) => b.classList.toggle('active', b.dataset.photosize === state.photoSize));
+        document.querySelectorAll('[data-photofit]').forEach((b) => b.classList.toggle('active', b.dataset.photofit === state.photoFit));
+        document.querySelectorAll('[data-photopos]').forEach((b) => b.classList.toggle('active', b.dataset.photopos === state.photoPos));
       }
 
       Object.values(inputs).forEach((el) => el.addEventListener('input', draw));
 
-      document.querySelectorAll('[data-preset]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const p = PRESETS[btn.dataset.preset];
-          if (p) {
-            applyForm({ ...p, ratio: state.ratio, weight: state.weight, fontScale: Number(inputs.fontScale.value), photoSize: state.photoSize });
-            showToast('문구 프리셋을 불러왔습니다.');
-          }
-        });
-      });
+      document.querySelectorAll('[data-ratio]').forEach((b) => b.addEventListener('click', () => { state.ratio = b.dataset.ratio; syncButtons(); draw(); }));
+      document.querySelectorAll('[data-weight]').forEach((b) => b.addEventListener('click', () => { state.weight = b.dataset.weight; syncButtons(); draw(); }));
+      document.querySelectorAll('[data-photosize]').forEach((b) => b.addEventListener('click', () => { state.photoSize = b.dataset.photosize; syncButtons(); draw(); }));
+      document.querySelectorAll('[data-photofit]').forEach((b) => b.addEventListener('click', () => { state.photoFit = b.dataset.photofit; syncButtons(); draw(); }));
+      document.querySelectorAll('[data-photopos]').forEach((b) => b.addEventListener('click', () => { state.photoPos = b.dataset.photopos; syncButtons(); draw(); }));
 
-      document.querySelectorAll('[data-ratio]').forEach((btn) => {
-        btn.addEventListener('click', () => { state.ratio = btn.dataset.ratio; syncButtons(); draw(); });
-      });
-
-      document.querySelectorAll('[data-theme]').forEach((btn) => {
-        btn.addEventListener('click', () => { state.theme = btn.dataset.theme; syncButtons(); draw(); });
-      });
-
-      document.querySelectorAll('[data-weight]').forEach((btn) => {
-        btn.addEventListener('click', () => { state.weight = btn.dataset.weight; syncButtons(); draw(); });
-      });
-
-      document.querySelectorAll('[data-photosize]').forEach((btn) => {
-        btn.addEventListener('click', () => { state.photoSize = btn.dataset.photosize; syncButtons(); draw(); });
-      });
-
-      // 사진 불러오기 & 제거
       $('btnPickPhoto').addEventListener('click', () => $('inPhotoFile').click());
       $('inPhotoFile').addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
           const img = new Image();
           img.onload = () => {
             state.photoImg = img;
@@ -858,11 +764,11 @@
             $('photoSizeWrap').classList.remove('hidden');
             $('btnPickPhoto').textContent = '다른 사진으로 바꾸기';
             draw();
-            showToast('사진을 추가했습니다.');
+            showToast('사진을 추가했습니다. 맞춤·위치를 조절해 보세요.');
           };
-          img.src = String(reader.result);
+          img.src = String(r.result);
         };
-        reader.readAsDataURL(file);
+        r.readAsDataURL(f);
         e.target.value = '';
       });
 
@@ -872,23 +778,16 @@
         $('photoSizeWrap').classList.add('hidden');
         $('btnPickPhoto').textContent = '사진 불러오기 (도장·행사 사진)';
         draw();
-        showToast('사진을 제거했습니다.');
       });
 
       $('btnDownload').addEventListener('click', () => {
-        try {
-          const dataUrl = canvas.toDataURL('image/png');
-          const a = document.createElement('a');
-          a.href = dataUrl;
-          a.download = `참교육태권도_공지_${new Date().toISOString().slice(0, 10)}.png`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          showToast('1080px PNG 이미지를 저장했습니다.');
-        } catch (err) {
-          console.error(err);
-          showToast('저장에 실패했습니다. 모바일 공유/저장 버튼을 써 주세요.');
-        }
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = `참교육태권도_공지_${new Date().toISOString().slice(0, 10)}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('1080px PNG 이미지를 저장했습니다.');
       });
 
       $('btnShare').addEventListener('click', () => {
@@ -898,16 +797,14 @@
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             try {
               await navigator.share({ files: [file], title: '참교육태권도 공지' });
-              showToast('공유 창을 열었습니다.');
+              showToast('공유/저장 창을 열었습니다.');
               return;
             } catch (err) {
               if (err && err.name === 'AbortError') return;
-              console.warn('Web Share 실패:', err);
             }
           }
-          const url = URL.createObjectURL(blob);
-          window.open(url, '_blank');
-          showToast('새 창에서 이미지를 길게 눌러 사진첩에 저장하세요.');
+          window.open(URL.createObjectURL(blob), '_blank');
+          showToast('새 창에서 이미지를 길게 눌러 저장하세요.');
         }, 'image/png');
       });
 
@@ -920,13 +817,17 @@
           if (!blob) return;
           try {
             await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-            showToast('클립보드에 복사했습니다. 단톡방에 붙여넣으세요.');
+            showToast('클립보드에 복사했습니다.');
           } catch (err) {
             console.error(err);
-            showToast('복사가 제한된 환경입니다. PNG 저장 버튼을 써 주세요.');
+            showToast('복사가 제한된 환경입니다. PNG 저장을 이용해 주세요.');
           }
         }, 'image/png');
       });
+
+      buildTemplates();
+      inputs.brand.value = '밀양 삼문동 참교육태권도';
+      inputs.phone.value = '문의 055-000-0000';
 
       let saved = null;
       try {
@@ -935,7 +836,32 @@
       } catch (err) {
         console.warn('이전 저장본 로드 생략:', err);
       }
-      applyForm(saved || PRESETS.exam);
+
+      if (saved) {
+        state.tplId = saved.tplId || 'winter';
+        state.ratio = saved.ratio || 'square';
+        state.weight = saved.weight || 'bold';
+        state.photoSize = saved.photoSize || 'md';
+        state.photoFit = saved.photoFit || 'cover';
+        state.photoPos = saved.photoPos || 'top';
+        inputs.fontScale.value = saved.fontScale || 100;
+        inputs.kicker.value = saved.kicker || '';
+        inputs.date.value = saved.date || '';
+        inputs.title.value = saved.title || '';
+        inputs.summary.value = saved.summary || '';
+        inputs.lines.value = saved.lines || '';
+        inputs.brand.value = saved.brand || '밀양 삼문동 참교육태권도';
+        inputs.phone.value = saved.phone || '문의 055-000-0000';
+      } else {
+        const t = TEMPLATES[0];
+        inputs.kicker.value = t.kicker;
+        inputs.date.value = t.date;
+        inputs.title.value = t.title;
+        inputs.summary.value = t.summary;
+        inputs.lines.value = t.lines;
+      }
+      syncButtons();
+      draw();
     })();
   </script>
 </body>
