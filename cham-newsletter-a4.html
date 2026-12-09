@@ -1828,33 +1828,62 @@
         return cv;
       }
 
-      async function exportCanvasAsPng(cv, filename) {
+      function canvasToBlob(cv) {
         return new Promise((resolve) => {
-          cv.toBlob(async (blob) => {
-            if (!blob) return resolve();
-            const file = new File([blob], filename, { type: 'image/png' });
-            const isMobile = /iPhone|iPad|Android/i.test(navigator.userAgent);
-            if (isMobile && navigator.canShare && navigator.canShare({ files: [file] })) {
-              try {
-                await navigator.share({ files: [file], title: '참교육태권도 가정통신문' });
-                showToast('공유/저장 창을 열었습니다.');
-                return resolve();
-              } catch (err) {
-                if (err && err.name === 'AbortError') return resolve();
-              }
-            }
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-            showToast(`${filename} 이미지를 저장했습니다.`);
-            resolve();
-          }, 'image/png');
+          cv.toBlob((blob) => resolve(blob), 'image/png');
         });
+      }
+
+      async function exportCanvasesAsPng(items) {
+        const prepared = [];
+        for (const item of items) {
+          const blob = await canvasToBlob(item.canvas);
+          if (blob) {
+            prepared.push({
+              blob,
+              filename: item.filename,
+              file: new File([blob], item.filename, { type: 'image/png' })
+            });
+          }
+        }
+        if (!prepared.length) {
+          showToast('이미지 생성에 실패했습니다. 다시 시도해 주세요.');
+          return;
+        }
+
+        const isMobile = /iPhone|iPad|Android/i.test(navigator.userAgent);
+        const files = prepared.map((p) => p.file);
+
+        // 모바일: 여러 장(1P+2P)을 한 번의 공유/저장 창으로 동시에 전달
+        if (isMobile && navigator.canShare && navigator.canShare({ files })) {
+          try {
+            await navigator.share({ files, title: '참교육태권도 가정통신문' });
+            showToast(`${prepared.length}장 이미지를 공유/저장 창으로 열었습니다.`);
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+            console.warn('Web Share 실패, 일반 다운로드로 전환:', err);
+          }
+        }
+
+        // PC 및 일반 브라우저: 1P 다운로드 후 600ms 간격을 두고 2P 다운로드 (브라우저 덮어쓰기 방지)
+        for (let i = 0; i < prepared.length; i++) {
+          const p = prepared[i];
+          const url = URL.createObjectURL(p.blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = p.filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          if (i < prepared.length - 1) {
+            await new Promise((r) => setTimeout(r, 600));
+          }
+        }
+        showToast(prepared.length > 1
+          ? `1P 표지 · 2P 안내 총 ${prepared.length}장을 저장했습니다.`
+          : `${prepared[0].filename} 이미지를 저장했습니다.`);
       }
 
       // 이벤트 연결
@@ -1966,22 +1995,32 @@
       });
 
       // PNG 저장 버튼
-      $('btnSavePng').addEventListener('click', async () => {
+      $('btnSavePng').addEventListener('click', () => {
         const d = new Date().toISOString().slice(0, 10);
         if (appState.mode === '2p') {
-          await exportCanvasAsPng(renderCoverCanvas(), `참교육태권도_표지1P_${d}.png`);
-          await exportCanvasAsPng(renderDetailCanvas(), `참교육태권도_안내2P_${d}.png`);
+          exportCanvasesAsPng([
+            { canvas: renderCoverCanvas(), filename: `참교육태권도_표지1P_${d}.png` },
+            { canvas: renderDetailCanvas(), filename: `참교육태권도_안내2P_${d}.png` }
+          ]);
         } else {
-          await exportCanvasAsPng(renderDetailCanvas(), `참교육태권도_가정통신문_${d}.png`);
+          exportCanvasesAsPng([
+            { canvas: renderDetailCanvas(), filename: `참교육태권도_가정통신문_${d}.png` }
+          ]);
         }
       });
 
       $('btnSaveCoverPng').addEventListener('click', () => {
-        exportCanvasAsPng(renderCoverCanvas(), `참교육태권도_표지1P_${new Date().toISOString().slice(0, 10)}.png`);
+        const d = new Date().toISOString().slice(0, 10);
+        exportCanvasesAsPng([
+          { canvas: renderCoverCanvas(), filename: `참교육태권도_표지1P_${d}.png` }
+        ]);
       });
 
       $('btnSaveDetailPng').addEventListener('click', () => {
-        exportCanvasAsPng(renderDetailCanvas(), `참교육태권도_안내2P_${new Date().toISOString().slice(0, 10)}.png`);
+        const d = new Date().toISOString().slice(0, 10);
+        exportCanvasesAsPng([
+          { canvas: renderDetailCanvas(), filename: `참교육태권도_안내2P_${d}.png` }
+        ]);
       });
 
       $('btnPrint').addEventListener('click', () => window.print());
