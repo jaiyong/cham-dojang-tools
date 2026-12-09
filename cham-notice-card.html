@@ -16,17 +16,23 @@
 
     * { box-sizing: border-box; }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       margin: 0;
       font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
       background: #E7E3DB;
       color: var(--ink);
       word-break: keep-all;
+      -webkit-text-size-adjust: 100%;
     }
 
     .app {
       display: grid;
-      grid-template-columns: 395px 1fr;
+      grid-template-columns: 395px minmax(0, 1fr);
       min-height: 100vh;
     }
 
@@ -210,7 +216,7 @@
       max-width: 100%;
     }
 
-    #previewCanvas { display: block; width: min(520px, 100%); height: auto; }
+    #previewCanvas { display: block; width: min(620px, 100%); height: auto; }
     .stage-meta { font-size: 11.5px; color: var(--ink-soft); font-weight: 600; }
 
     .toast {
@@ -233,9 +239,10 @@
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 920px) {
-      .app { grid-template-columns: 1fr; }
+      .app { grid-template-columns: minmax(0, 1fr); }
       .panel { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--line); }
-      .stage { padding: 16px 12px 30px; }
+      .stage { padding: 14px 10px 30px; min-width: 0; }
+      #previewCanvas { width: 100%; }
     }
   </style>
 </head>
@@ -244,7 +251,7 @@
     <aside class="panel">
       <div class="panel-head">
         <h1>참교육태권도 공지 제작기</h1>
-        <span>v3.0 · 10종 템플릿</span>
+        <span>v3.1 · 모바일/PC 맞춤</span>
       </div>
 
       <span class="label">1. 용도별 템플릿 10종 (브랜드 통일)</span>
