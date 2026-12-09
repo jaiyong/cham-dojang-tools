@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>참교육태권도 A4 가정통신문 인쇄·PDF 제작기 v2</title>
+  <style>
+    :root {
+      --ink: #171717;
+      --ink-soft: #52525B;
+      --paper: #FFFFFF;
+      --warm: #F6F3EC;
+      --line: #D4CFC5;
+      --stamp: #B82925;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+      background: #E8E4DC;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      min-height: 100vh;
+    }
+
+    /* 좌측 편집기 */
+    .panel {
+      background: #FFFFFF;
+      border-right: 1px solid var(--line);
+      padding: 20px;
+      overflow-y: auto;
+      max-height: 100vh;
+      position: sticky;
+      top: 0;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 11px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .panel-head h1 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    .panel-head span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--stamp);
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .opt-btn {
+      border: 1px solid var(--line);
+      background: #FAF9F6;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .opt-btn:hover {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .fg { margin-bottom: 11px; }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 7px 9px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: #FFFFFF;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    textarea { resize: vertical; }
+    input:focus, textarea:focus { outline: none; border-color: var(--ink); }
+
+    .toggle-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: #FAF9F6;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 11px;
+    }
+
+    .actions {
+      display: grid;
+      gap: 7px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .btn-main {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 3px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-main:hover { background: #2D2D2D; }
+
+    .btn-sub {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sub:hover { background: var(--warm); }
+
+    .btn-mini-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .btn-mini {
+      background: #FAF9F6;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 8px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .footnote {
+      font-size: 11px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+
+    /* 우측 A4 인쇄물 미리보기 */
+    .stage {
+      padding: 26px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-x: auto;
+    }
+
+    .a4-paper {
+      width: 210mm;
+      min-height: 297mm;
+      background: #FFFFFF;
+      box-shadow: 0 12px 32px rgba(23, 23, 23, 0.14);
+      padding: 14mm 15mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* 실제 인쇄 편집 스타일 */
+    .masthead {
+      border-top: 3px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding: 10px 0 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 16px;
+    }
+
+    .masthead-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--stamp);
+      letter-spacing: 0.08em;
+      margin-bottom: 3px;
+    }
+
+    .masthead-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    .masthead-meta {
+      text-align: right;
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .masthead-meta strong { color: var(--ink); }
+
+    .doc-headline {
+      margin: 0 0 14px 0;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .doc-body {
+      font-size: 13px;
+      line-height: 1.8;
+      white-space: pre-line;
+      margin: 0 0 18px 0;
+      color: #222222;
+    }
+
+    .sec-title {
+      font-size: 13px;
+      font-weight: 900;
+      margin: 0 0 8px 0;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sec-mark {
+      width: 10px;
+      height: 10px;
+      border: 2.5px solid var(--ink);
+      display: inline-block;
+    }
+
+    .sched-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .sched-table th, .sched-table td {
+      border-bottom: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      line-height: 1.5;
+    }
+
+    .sched-table th {
+      width: 24%;
+      background: var(--warm);
+      font-weight: 800;
+      color: var(--ink);
+      border-right: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .check-block {
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 2px 10px;
+      margin-bottom: 16px;
+    }
+
+    .check-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      line-height: 1.75;
+    }
+
+    .sign-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0 14px;
+    }
+
+    .sign-date {
+      font-size: 12px;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sign-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sign-name {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+    }
+
+    .stamp-svg {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .contact-bar {
+      border-top: 1px solid var(--line);
+      padding-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+
+    /* 절취선 동의서 */
+    .consent {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1.5px dashed #71717A;
+      position: relative;
+      break-inside: avoid;
+    }
+
+    .cut-tag {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #FFFFFF;
+      padding: 0 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      letter-spacing: 0.1em;
+    }
+
+    .consent h4 {
+      margin: 0 0 6px 0;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 900;
+    }
+
+    .consent p {
+      margin: 0 0 9px 0;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--ink-soft);
+    }
+
+    .consent-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .consent-table th, .consent-table td {
+      border: 1px solid #71717A;
+      padding: 7px 9px;
+    }
+
+    .consent-table th {
+      width: 18%;
+      background: var(--warm);
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .hidden { display: none; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 10px 15px;
+      border-radius: 3px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.18s ease;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    @media print {
+      body { background: #FFFFFF; }
+      .panel, .toast { display: none; }
+      .app { display: block; }
+      .stage { padding: 0; display: block; }
+      .a4-paper {
+        width: auto;
+        min-height: 271mm;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+      }
+      .sched-table th, .consent-table th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .app { grid-template-columns: 1fr; }
+      .panel { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--line); }
+      .stage { padding: 14px; justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="panel">
+      <div class="panel-head">
+        <h1>A4 가정통신문 제작기</h1>
+        <span>PRINT EDITION</span>
+      </div>
+
+      <div class="preset-row">
+        <button type="button" class="opt-btn" data-preset="monthly">월간 안내</button>
+        <button type="button" class="opt-btn" data-preset="exam">승급심사</button>
+        <button type="button" class="opt-btn" data-preset="event">방학 특강</button>
+      </div>
+
+      <div class="fg row-2">
+        <div>
+          <label for="inIssue">발행 호수</label>
+          <input id="inIssue" type="text" />
+        </div>
+        <div>
+          <label for="inDate">발행 일자</label>
+          <input id="inDate" type="text" />
+        </div>
+      </div>
+
+      <div class="fg">
+        <label for="inTitle">제목</label>
+        <input id="inTitle" type="text" />
+      </div>
+
+      <div class="fg">
+        <label for="inGreeting">인사말 (담백한 합쇼체)</label>
+        <textarea id="inGreeting" rows="4"></textarea>
+      </div>
+
+      <div class="fg">
+        <label for="inTable">일정 표 (항목 | 내용, 한 줄에 하나)</label>
+        <textarea id="inTable" rows="4"></textarea>
+      </div>
+
+      <div class="fg">
+        <label for="inBullets">준비물 및 안내 (한 줄에 하나)</label>
+        <textarea id="inBullets" rows="4"></textarea>
+      </div>
+
+      <div class="toggle-box">
+        <span>하단 학부모 동의서(절취선) 넣기</span>
+        <input id="inConsent" type="checkbox" checked />
+      </div>
+
+      <div class="fg" id="consentTitleWrap">
+        <label for="inConsentTitle">동의서 제목</label>
+        <input id="inConsentTitle" type="text" />
+      </div>
+
+      <div class="fg row-2">
+        <div>
+          <label for="inAddress">도장 위치</label>
+          <input id="inAddress" type="text" />
+        </div>
+        <div>
+          <label for="inPhone">연락처</label>
+          <input id="inPhone" type="text" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-main" id="btnPrint">A4 인쇄 / PDF 저장</button>
+        <button type="button" class="btn-sub" id="btnDownloadPrintHtml">인쇄용 HTML 파일 저장 (PC Chrome용)</button>
+        <div class="btn-mini-row">
+          <button type="button" class="btn-mini" id="btnExport">내용 백업(.json)</button>
+          <button type="button" class="btn-mini" id="btnImport">백업 불러오기</button>
+        </div>
+        <input id="fileImport" type="file" accept=".json" class="hidden" />
+      </div>
+
+      <p class="footnote">
+        ※ 미리보기 창에서 인쇄 버튼이 안 열리면 <strong>인쇄용 HTML 파일 저장</strong>을 눌러 PC Chrome에서 연 뒤 <code>Ctrl+P</code>로 PDF 저장하시면 됩니다.
+      </p>
+    </aside>
+
+    <main class="stage">
+      <article class="a4-paper" id="a4Paper">
+        <div>
+          <header class="masthead">
+            <div>
+              <div class="masthead-sub">밀양 삼문동 · 바른 인성 · 즐거운 수련</div>
+              <h1 class="masthead-title">참교육태권도 가정통신문</h1>
+            </div>
+            <div class="masthead-meta">
+              <div><strong id="outIssue"></strong></div>
+              <div id="outDate"></div>
+            </div>
+          </header>
+
+          <h2 class="doc-headline" id="outTitle"></h2>
+          <p class="doc-body" id="outGreeting"></p>
+
+          <h3 class="sec-title"><span class="sec-mark"></span>주요 일정</h3>
+          <table class="sched-table">
+            <tbody id="outTable"></tbody>
+          </table>
+
+          <div class="check-block">
+            <h3 class="sec-title"><span class="sec-mark"></span>준비물 및 협조 사항</h3>
+            <ul class="check-list" id="outBullets"></ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="sign-area">
+            <div class="sign-date" id="outSignDate"></div>
+            <div class="sign-row">
+              <span class="sign-name">참교육태권도장</span>
+              <svg class="stamp-svg" viewBox="0 0 36 36" aria-hidden="true">
+                <rect x="1" y="1" width="34" height="34" fill="#B82925" />
+                <rect x="3.5" y="3.5" width="29" height="29" fill="none" stroke="#FFFFFF" stroke-width="1.2" />
+                <text x="18" y="15.5" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="900">참교</text>
+                <text x="18" y="27.5" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="900">육관</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="contact-bar">
+            <span id="outAddress"></span>
+            <span id="outPhone"></span>
+          </div>
+
+          <section class="consent" id="outConsent">
+            <span class="cut-tag">절 취 선</span>
+            <h4 id="outConsentTitle"></h4>
+            <p>위 내용을 확인하였으며 우리 아이의 참가(신청)에 동의합니다.</p>
+            <table class="consent-table">
+              <tbody>
+                <tr>
+                  <th>수련생 이름</th>
+                  <td></td>
+                  <th>수련부 / 띠</th>
+                  <td></td>
+                </tr>
+                <tr>
+                  <th>참가 여부</th>
+                  <td>□ 참가 &nbsp;&nbsp;&nbsp; □ 불참</td>
+                  <th>학부모 서명</th>
+                  <td style="text-align:right; color:#71717A;">(서명)</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'cham_tkd_newsletter_v2';
+
+      const PRESETS = {
+        monthly: {
+          issue: '제 2026-12호',
+          date: '2026년 12월 9일',
+          title: '12월 도장 수련 일정 및 겨울철 안내',
+          greeting: '안녕하십니까, 학부모님. 참교육태권도장입니다.\n날씨가 부쩍 추워졌습니다. 환절기 가정에 건강과 평안이 가득하시길 바랍니다.\n12월 주요 수련 일정과 겨울철 복장 안내를 전해 드리니 확인 부탁드립니다.',
+          table: '정기 승급심사 | 12월 18일(금) 각 수련부 정규 시간\n인성 교육 주제 | 스스로 신발·도복 정리하기\n성탄절 휴관 | 12월 25일(금) 휴관 (차량 운행 없음)\n겨울철 복장 | 땀이 식지 않도록 도복 안에 얇은 내복 착용 권장',
+          bullets: '심사 당일에는 도복과 현재 띠를 단정히 챙겨 입혀 보내 주십시오.\n차량 시간 변동이나 결석 시 수업 시작 30분 전까지 문자 부탁드립니다.\n추운 날씨에 아이들이 감기에 걸리지 않도록 개인 물병을 챙겨 보내 주시면 좋습니다.',
+          consent: false,
+          consentTitle: '12월 프로그램 참가 신청서',
+          address: '경남 밀양시 삼문동 참교육태권도장',
+          phone: '문의 055-000-0000'
+        },
+        exam: {
+          issue: '승급심사 안내',
+          date: '2026년 12월 9일',
+          title: '12월 정기 승급심사 안내 및 참가 신청서',
+          greeting: '안녕하십니까, 학부모님. 참교육태권도장입니다.\n그동안 도장에서 땀 흘리며 수련한 우리 제자들의 12월 정기 승급심사를 아래와 같이 진행합니다.\n아이들이 자신감을 갖고 실력을 보여줄 수 있도록 가정에서도 따뜻한 격려 부탁드립니다.',
+          table: '심사 일시 | 12월 18일(금) 각 수련부 정규 시간\n심사 장소 | 참교육태권도장 본관 수련실\n심사 종목 | 예절·기본동작·품새·발차기·격파\n신청 마감 | 12월 15일(화)까지 하단 신청서 제출',
+          bullets: '도복과 현재 띠를 반드시 착용하고, 손·발톱을 미리 정리해 주십시오.\n합격한 아이들의 새 띠와 상장은 다음 주 월요일 수련 시간에 전달합니다.\n부득이하게 당일 결석하는 경우 보강 심사를 별도로 진행합니다.',
+          consent: true,
+          consentTitle: '12월 정기 승급심사 참가 신청서',
+          address: '경남 밀양시 삼문동 참교육태권도장',
+          phone: '문의 055-000-0000'
+        },
+        event: {
+          issue: '방학 특강 안내',
+          date: '2026년 12월 9일',
+          title: '겨울방학 특별 체험학습 안내 및 동의서',
+          greeting: '안녕하십니까, 학부모님. 참교육태권도장입니다.\n겨울방학을 맞아 우리 아이들이 친구들과 함께 몸을 움직이며 협동심을 기를 수 있는 체험학습을 마련했습니다.\n안전한 이동과 진행을 위해 지도진이 전 일정 동행합니다.',
+          table: '일시 | 12월 26일(토) 오전 9시 30분 ~ 오후 3시 30분\n집결 | 참교육태권도장 앞 (차량 순차 출발)\n대상 | 참교육태권도 수련생 전체\n마감 | 12월 19일(토)까지 하단 동의서 제출',
+          bullets: '편한 운동복과 운동화, 여벌 양말, 이름 적은 개인 물병을 챙겨 보내 주십시오.\n알레르기나 복용 중인 약이 있다면 동의서 여백이나 문자로 꼭 알려 주십시오.\n당일 활동 사진은 네이버 밴드에 바로 올려 드리겠습니다.',
+          consent: true,
+          consentTitle: '겨울방학 체험학습 참가 동의서',
+          address: '경남 밀양시 삼문동 참교육태권도장',
+          phone: '문의 055-000-0000'
+        }
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      const fields = {
+        issue: $('inIssue'),
+        date: $('inDate'),
+        title: $('inTitle'),
+        greeting: $('inGreeting'),
+        table: $('inTable'),
+        bullets: $('inBullets'),
+        consent: $('inConsent'),
+        consentTitle: $('inConsentTitle'),
+        address: $('inAddress'),
+        phone: $('inPhone')
+      };
+
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2300);
+      }
+
+      function read() {
+        return {
+          issue: fields.issue.value,
+          date: fields.date.value,
+          title: fields.title.value,
+          greeting: fields.greeting.value,
+          table: fields.table.value,
+          bullets: fields.bullets.value,
+          consent: fields.consent.checked,
+          consentTitle: fields.consentTitle.value,
+          address: fields.address.value,
+          phone: fields.phone.value
+        };
+      }
+
+      function apply(d) {
+        fields.issue.value = d.issue || '';
+        fields.date.value = d.date || '';
+        fields.title.value = d.title || '';
+        fields.greeting.value = d.greeting || '';
+        fields.table.value = d.table || '';
+        fields.bullets.value = d.bullets || '';
+        fields.consent.checked = Boolean(d.consent);
+        fields.consentTitle.value = d.consentTitle || '';
+        fields.address.value = d.address || '';
+        fields.phone.value = d.phone || '';
+        render();
+      }
+
+      function render() {
+        const s = read();
+        $('outIssue').textContent = s.issue;
+        $('outDate').textContent = s.date;
+        $('outSignDate').textContent = s.date;
+        $('outTitle').textContent = s.title;
+        $('outGreeting').textContent = s.greeting;
+        $('outAddress').textContent = s.address;
+        $('outPhone').textContent = s.phone;
+        $('outConsentTitle').textContent = s.consentTitle;
+
+        const tbody = $('outTable');
+        tbody.innerHTML = '';
+        s.table.split('\n').filter((l) => l.trim()).forEach((line) => {
+          const parts = line.split('|');
+          const tr = document.createElement('tr');
+          const th = document.createElement('th');
+          const td = document.createElement('td');
+          th.textContent = (parts[0] || '').trim();
+          td.textContent = parts.slice(1).join('|').trim();
+          tr.appendChild(th);
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+        });
+
+        const ul = $('outBullets');
+        ul.innerHTML = '';
+        s.bullets.split('\n').filter((l) => l.trim()).forEach((line) => {
+          const li = document.createElement('li');
+          li.textContent = line.trim();
+          ul.appendChild(li);
+        });
+
+        $('outConsent').classList.toggle('hidden', !s.consent);
+        $('consentTitleWrap').classList.toggle('hidden', !s.consent);
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+        } catch (err) {
+          console.warn('저장 생략:', err);
+        }
+      }
+
+      Object.values(fields).forEach((el) => {
+        el.addEventListener('input', render);
+        el.addEventListener('change', render);
+      });
+
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (p) {
+            apply(p);
+            showToast('프리셋을 불러왔습니다.');
+          }
+        });
+      });
+
+      $('btnPrint').addEventListener('click', () => {
+        window.print();
+      });
+
+      $('btnDownloadPrintHtml').addEventListener('click', () => {
+        const paperHtml = $('a4Paper').outerHTML;
+        const styles = document.querySelector('style').textContent;
+        const doc = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${read().title}</title><style>${styles} body{background:#fff;padding:0;margin:0;} .a4-paper{margin:0 auto;box-shadow:none;}</style></head><body>${paperHtml}</body></html>`;
+        const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `참교육태권도_가정통신문_${new Date().toISOString().slice(0, 10)}.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('인쇄용 HTML 파일을 저장했습니다. Chrome에서 열어 Ctrl+P 하세요.');
+      });
+
+      $('btnExport').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(read(), null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `참교육태권도_통신문백업_${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('백업 파일(.json)을 저장했습니다.');
+      });
+
+      $('btnImport').addEventListener('click', () => $('fileImport').click());
+      $('fileImport').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            apply(JSON.parse(String(reader.result)));
+            showToast('백업 파일을 불러왔습니다.');
+          } catch (err) {
+            console.error(err);
+            showToast('올바른 JSON 파일이 아닙니다.');
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+        e.target.value = '';
+      });
+
+      let saved = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) saved = JSON.parse(raw);
+      } catch (err) {
+        console.warn('이전 저장본 로드 생략:', err);
+      }
+      apply(saved || PRESETS.monthly);
+    })();
+  </script>
+</body>
+</html>

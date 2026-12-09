@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>참교육태권도 문서·공지 도구함</title>
+  <style>
+    :root {
+      --ink: #171717;
+      --ink-soft: #52525B;
+      --paper: #F6F2EA;
+      --card: #FFFFFF;
+      --line: #D4CFC5;
+      --stamp: #B82925;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      word-break: keep-all;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px 56px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 760px;
+    }
+
+    .masthead {
+      border-top: 3px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding: 18px 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--stamp);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .stamp {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .lead {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      margin: 0 0 28px 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .tool-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      padding: 24px 22px 20px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .tool-num {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--stamp);
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .tool-card h2 {
+      margin: 0 0 10px 0;
+      font-size: 19px;
+      font-weight: 900;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .tool-card p {
+      margin: 0 0 18px 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    .tool-cta {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .guide {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      font-size: 12.5px;
+      line-height: 1.75;
+      color: var(--ink-soft);
+    }
+
+    .guide strong {
+      color: var(--ink);
+    }
+
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="masthead">
+      <div>
+        <div class="kicker">밀양 삼문동 · 참교육태권도</div>
+        <h1>도장 문서·공지 도구함</h1>
+      </div>
+      <svg class="stamp" viewBox="0 0 44 44" aria-hidden="true">
+        <rect x="1" y="1" width="42" height="42" fill="#B82925" />
+        <rect x="4" y="4" width="36" height="36" fill="none" stroke="#F6F2EA" stroke-width="1.4" />
+        <text x="22" y="19" text-anchor="middle" fill="#F6F2EA" font-size="13" font-weight="900">참교</text>
+        <text x="22" y="34" text-anchor="middle" fill="#F6F2EA" font-size="13" font-weight="900">육관</text>
+      </svg>
+    </header>
+
+    <p class="lead">
+      설치나 로그인 없이 브라우저에서 바로 열어 쓰는 도장 홍보·안내문 제작 도구입니다.
+      아래 두 도구 중 하나를 눌러 직접 문구를 고치고 이미지 저장 또는 A4 PDF 인쇄를 테스트해 보실 수 있습니다.
+    </p>
+
+    <section class="grid">
+      <a class="tool-card" href="./cham-notice-card.html">
+        <div>
+          <div class="tool-num">TOOL 01 · PNG IMAGE</div>
+          <h2>단톡방·밴드 1장 공지 제작기</h2>
+          <p>
+            긴급 휴관, 승급심사, 차량 변경, 행사 준비물 공지를 1080px 고해상도 PNG 이미지로 바로 저장합니다.
+            한지·먹색·호외·화이트 4가지 편집 디자인과 1:1 / 4:5 비율을 지원합니다.
+          </p>
+        </div>
+        <div class="tool-cta">
+          <span>바로 열어보기</span>
+          <span>→</span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="./cham-newsletter-a4.html">
+        <div>
+          <div class="tool-num">TOOL 02 · A4 PRINT / PDF</div>
+          <h2>A4 가정통신문 인쇄·PDF 제작기</h2>
+          <p>
+            월간 안내, 승급심사, 방학 특강 가정통신문을 작성하고 Chrome에서 바로 A4 PDF로 저장합니다.
+            하단 학부모 동의서(절취선) 포함 여부와 백업 파일 저장을 지원합니다.
+          </p>
+        </div>
+        <div class="tool-cta">
+          <span>바로 열어보기</span>
+          <span>→</span>
+        </div>
+      </a>
+    </section>
+
+    <footer class="guide">
+      <strong>피드백 확인 포인트</strong><br />
+      1. 핸드폰·PC 화면에서 글자 크기와 여백이 편안하게 읽히는지<br />
+      2. 문구 수정 후 PNG 저장 및 A4 인쇄/PDF 저장이 매끄럽게 동작하는지<br />
+      3. 도장 현장에서 추가로 꼭 있었으면 하는 항목이나 프리셋이 있는지
+    </footer>
+  </main>
+</body>
+</html>
