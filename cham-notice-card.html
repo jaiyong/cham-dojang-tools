@@ -58,6 +58,61 @@
     .panel-head h1 { margin: 0; font-size: 15.5px; font-weight: 800; }
     .panel-head span { font-size: 11px; font-weight: 800; color: var(--stamp); }
 
+    .rich-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #FAF8F3;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--navy);
+      border-radius: 3px;
+      padding: 8px 9px;
+      margin-bottom: 12px;
+    }
+
+    .rich-bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .rich-bar-hint { font-size: 10.5px; font-weight: 600; color: var(--ink-soft); }
+    .rich-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+
+    .rich-btn {
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+      line-height: 1.1;
+    }
+
+    .rich-btn:hover { border-color: var(--ink); }
+    .rich-sep { width: 1px; height: 18px; background: var(--line); margin: 0 2px; }
+
+    .color-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(23, 32, 48, 0.25);
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .color-dot:hover { transform: scale(1.1); }
+    .rich-color-pick { width: 24px; height: 24px; padding: 0; border: 1px solid var(--line); border-radius: 3px; background: #FFFFFF; cursor: pointer; }
+
     .label {
       display: flex;
       justify-content: space-between;
@@ -251,7 +306,28 @@
     <aside class="panel">
       <div class="panel-head">
         <h1>참교육태권도 공지 제작기</h1>
-        <span>v3.2 · 모바일/PC 맞춤</span>
+        <span>v3.3 · 부분 서식 지원</span>
+      </div>
+
+      <div class="rich-bar" id="richBar">
+        <div class="rich-bar-top">
+          <span>선택 문구 서식 (굵기·크기·색)</span>
+          <span class="rich-bar-hint">글자 드래그 후 클릭</span>
+        </div>
+        <div class="rich-btns">
+          <button type="button" class="rich-btn" data-rich="bold" title="선택 문구 굵게">굵게</button>
+          <button type="button" class="rich-btn" data-rich="big" title="선택 문구 크게">가+</button>
+          <button type="button" class="rich-btn" data-rich="small" title="선택 문구 작게">가-</button>
+          <span class="rich-sep"></span>
+          <button type="button" class="color-dot" data-rich-color="빨강" style="background:#B82925;" title="빨강"></button>
+          <button type="button" class="color-dot" data-rich-color="파랑" style="background:#1E3A5F;" title="파랑"></button>
+          <button type="button" class="color-dot" data-rich-color="초록" style="background:#2E6244;" title="초록"></button>
+          <button type="button" class="color-dot" data-rich-color="주황" style="background:#C85A17;" title="주황"></button>
+          <button type="button" class="color-dot" data-rich-color="보라" style="background:#6B3FA0;" title="보라"></button>
+          <button type="button" class="color-dot" data-rich-color="검정" style="background:#172030;" title="검정"></button>
+          <input type="color" id="richCustomColor" class="rich-color-pick" value="#B82925" title="직접 색 선택" />
+          <button type="button" class="rich-btn" data-rich="clear" title="선택 영역 서식 지우기">지우기</button>
+        </div>
       </div>
 
       <span class="label">1. 용도별 템플릿 10종 (브랜드 통일)</span>
@@ -502,28 +578,146 @@
         });
       }
 
+      const RICH_COLOR_MAP = {
+        '빨강': '#B82925',
+        '파랑': '#1E3A5F',
+        '초록': '#2E6244',
+        '주황': '#C85A17',
+        '보라': '#6B3FA0',
+        '검정': '#172030'
+      };
+
+      function findCloseBr(str, openIdx) {
+        let depth = 1;
+        for (let i = openIdx + 1; i < str.length; i += 1) {
+          if (str[i] === '[') depth += 1;
+          else if (str[i] === ']') {
+            depth -= 1;
+            if (depth === 0) return i;
+          }
+        }
+        return -1;
+      }
+
+      function parseRichRuns(str, inherited) {
+        const base = inherited || { bold: false, sizeScale: 1, color: '' };
+        const text = String(str || '');
+        const runs = [];
+        let buf = '';
+        const flush = () => {
+          if (buf) {
+            runs.push({ text: buf, bold: base.bold, sizeScale: base.sizeScale, color: base.color });
+            buf = '';
+          }
+        };
+        let i = 0;
+        while (i < text.length) {
+          if (text[i] === '*' && text[i + 1] === '*') {
+            const end = text.indexOf('**', i + 2);
+            if (end > i + 2) {
+              flush();
+              runs.push(...parseRichRuns(text.slice(i + 2, end), { ...base, bold: true }));
+              i = end + 2;
+              continue;
+            }
+          }
+          if (text[i] === '[') {
+            const colon = text.indexOf(':', i + 1);
+            const close = findCloseBr(text, i);
+            if (colon > i + 1 && close > colon) {
+              const tag = text.slice(i + 1, colon).trim();
+              let nextStyle = null;
+              if (tag === '크게') nextStyle = { ...base, sizeScale: Math.min(1.8, base.sizeScale * 1.26) };
+              else if (tag === '작게') nextStyle = { ...base, sizeScale: Math.max(0.65, base.sizeScale * 0.84) };
+              else if (RICH_COLOR_MAP[tag]) nextStyle = { ...base, color: RICH_COLOR_MAP[tag] };
+              else if (/^#[0-9a-fA-F]{6}$/.test(tag)) nextStyle = { ...base, color: tag };
+              if (nextStyle) {
+                flush();
+                runs.push(...parseRichRuns(text.slice(colon + 1, close), nextStyle));
+                i = close + 1;
+                continue;
+              }
+            }
+          }
+          buf += text[i];
+          i += 1;
+        }
+        flush();
+        return runs;
+      }
+
+      function stripRichTags(str) {
+        return parseRichRuns(str).map((r) => r.text).join('');
+      }
+
       function getFont(weight, size) {
         return `${weight} ${size}px "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif`;
       }
 
-      function wrapKorean(context, text, maxWidth) {
-        const out = [];
+      function wrapRichKorean(context, text, maxWidth, baseWeight, baseSize) {
+        const lines = [];
         String(text || '').split('\n').forEach((para) => {
           const trimmed = para.trim();
           if (!trimmed) return;
-          let line = '';
-          for (const word of trimmed.split(' ')) {
-            const test = line ? `${line} ${word}` : word;
-            if (context.measureText(test).width <= maxWidth) {
-              line = test;
-            } else {
-              if (line) out.push(line);
-              line = word;
+          const runs = parseRichRuns(trimmed);
+          let curLine = [];
+          let curW = 0;
+
+          const pushChar = (ch, style) => {
+            const fWeight = style.bold ? 900 : baseWeight;
+            const fSize = Math.round(baseSize * (style.sizeScale || 1));
+            context.font = getFont(fWeight, fSize);
+            const cw = context.measureText(ch).width;
+            if (curW + cw > maxWidth && curLine.length > 0) {
+              lines.push(curLine);
+              curLine = [];
+              curW = 0;
+              if (ch === ' ') return;
             }
-          }
-          if (line) out.push(line);
+            const last = curLine[curLine.length - 1];
+            if (last && last.bold === style.bold && last.sizeScale === style.sizeScale && last.color === style.color) {
+              last.text += ch;
+            } else {
+              curLine.push({ text: ch, bold: style.bold, sizeScale: style.sizeScale, color: style.color });
+            }
+            curW += cw;
+          };
+
+          runs.forEach((run) => {
+            for (const ch of run.text) {
+              pushChar(ch, run);
+            }
+          });
+          if (curLine.length) lines.push(curLine);
         });
-        return out;
+        return lines;
+      }
+
+      function drawRichLine(context, lineRuns, x, y, baseWeight, baseSize, baseColor, align, baseline) {
+        const bl = baseline || 'top';
+        let totalW = 0;
+        const measured = lineRuns.map((run) => {
+          const fWeight = run.bold ? 900 : baseWeight;
+          const fSize = Math.round(baseSize * (run.sizeScale || 1));
+          context.font = getFont(fWeight, fSize);
+          const w = context.measureText(run.text).width;
+          totalW += w;
+          return { run, fWeight, fSize, w };
+        });
+
+        let cx = x;
+        if (align === 'center') cx = x - totalW / 2;
+        else if (align === 'right') cx = x - totalW;
+
+        context.textAlign = 'left';
+        context.textBaseline = bl;
+        measured.forEach(({ run, fWeight, fSize, w }) => {
+          context.font = getFont(fWeight, fSize);
+          context.fillStyle = run.color || baseColor;
+          const yOff = bl === 'top' ? Math.round((baseSize - fSize) * 0.78) : 0;
+          context.fillText(run.text, cx, y + yOff);
+          cx += w;
+        });
       }
 
       function drawPhoto(img, x, y, w, h, borderColor) {
@@ -624,15 +818,8 @@
         const innerX = pad + 34;
         const innerW = W - innerX * 2;
 
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = getFont(wMap.kicker, 27);
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(s.kicker, innerX, 46);
-
-        ctx.font = getFont(600, 24);
-        ctx.textAlign = 'right';
-        ctx.fillText(s.date, W - innerX, 46);
+        drawRichLine(ctx, parseRichRuns(s.kicker), innerX, 46, wMap.kicker, 27, '#FFFFFF', 'left', 'middle');
+        drawRichLine(ctx, parseRichRuns(s.date), W - innerX, 46, 600, 24, '#FFFFFF', 'right', 'middle');
 
         // 내부 인쇄 프레임
         ctx.strokeStyle = tpl.accent;
@@ -647,12 +834,8 @@
           ? (s.ratio === 'portrait' ? 60 : 52)
           : (s.ratio === 'portrait' ? 74 : 64);
         const titleSize = Math.round(baseTitle * scale);
-        ctx.fillStyle = '#172030';
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'top';
-        ctx.font = getFont(wMap.title, titleSize);
-        wrapKorean(ctx, s.title, innerW).slice(0, 3).forEach((ln) => {
-          ctx.fillText(ln, innerX, y);
+        wrapRichKorean(ctx, s.title, innerW, wMap.title, titleSize).slice(0, 3).forEach((ln) => {
+          drawRichLine(ctx, ln, innerX, y, wMap.title, titleSize, '#172030', 'left', 'top');
           y += Math.round(titleSize * 1.24);
         });
         y += 14;
@@ -660,8 +843,7 @@
         // 핵심 요약 바
         if (s.summary.trim()) {
           const sumSize = Math.round((hasPhoto ? 26 : 29) * scale);
-          ctx.font = getFont(wMap.summary, sumSize);
-          const sumLines = wrapKorean(ctx, s.summary, innerW - 48);
+          const sumLines = wrapRichKorean(ctx, s.summary, innerW - 48, wMap.summary, sumSize);
           const sumStep = Math.round(sumSize * 1.38);
           const boxH = Math.max(62, sumLines.length * sumStep + 26);
 
@@ -670,10 +852,9 @@
           ctx.fillStyle = tpl.accent;
           ctx.fillRect(innerX, y, 8, boxH);
 
-          ctx.fillStyle = '#172030';
           let sy = y + 16;
           sumLines.forEach((sl) => {
-            ctx.fillText(sl, innerX + 26, sy);
+            drawRichLine(ctx, sl, innerX + 26, sy, wMap.summary, sumSize, '#172030', 'left', 'top');
             sy += sumStep;
           });
           y += boxH + (hasPhoto ? 22 : 34);
@@ -695,17 +876,15 @@
         const lineStep = Math.round(bodySize * 1.46);
         const limitY = H - 120;
 
-        ctx.font = getFont(wMap.body, bodySize);
         items.forEach((item, idx) => {
           if (y > limitY - 30) return;
-          const wrapped = wrapKorean(ctx, item, innerW - 40);
+          const wrapped = wrapRichKorean(ctx, item, innerW - 40, wMap.body, bodySize);
           ctx.fillStyle = tpl.accent;
           ctx.fillRect(innerX, y + Math.round(bodySize * 0.36), 11, 11);
 
-          ctx.fillStyle = '#222834';
           wrapped.forEach((wl) => {
             if (y <= limitY - 26) {
-              ctx.fillText(wl, innerX + 30, y);
+              drawRichLine(ctx, wl, innerX + 30, y, wMap.body, bodySize, '#222834', 'left', 'top');
               y += lineStep;
             }
           });
@@ -723,15 +902,8 @@
         ctx.fillStyle = '#1E3A5F';
         ctx.fillRect(0, H - 84, W, 84);
 
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = getFont(800, 26);
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(s.brand, innerX, H - 42);
-
-        ctx.font = getFont(600, 23);
-        ctx.textAlign = 'right';
-        ctx.fillText(s.phone, W - innerX - 60, H - 42);
+        drawRichLine(ctx, parseRichRuns(s.brand), innerX, H - 42, 800, 26, '#FFFFFF', 'left', 'middle');
+        drawRichLine(ctx, parseRichRuns(s.phone), W - innerX - 60, H - 42, 600, 23, '#FFFFFF', 'right', 'middle');
 
         drawStamp(W - innerX - 44, H - 64, 44);
 
@@ -832,6 +1004,111 @@
           }
         }, 'image/png');
       });
+
+      // 선택 문구 부분 서식 툴바 (아이폰·갤럭시·PC 선택 범위 기억)
+      (function setupRichToolbar() {
+        let activeField = null;
+        let selStart = 0;
+        let selEnd = 0;
+
+        function isTextField(el) {
+          return el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && el.type === 'text'));
+        }
+
+        function rememberSelection(el) {
+          if (!isTextField(el)) return;
+          activeField = el;
+          selStart = typeof el.selectionStart === 'number' ? el.selectionStart : el.value.length;
+          selEnd = typeof el.selectionEnd === 'number' ? el.selectionEnd : el.value.length;
+        }
+
+        document.querySelectorAll('.panel input[type="text"], .panel textarea').forEach((el) => {
+          ['focus', 'keyup', 'mouseup', 'select', 'touchend', 'input'].forEach((ev) => {
+            el.addEventListener(ev, () => rememberSelection(el));
+          });
+        });
+
+        document.addEventListener('selectionchange', () => {
+          if (isTextField(document.activeElement)) rememberSelection(document.activeElement);
+        });
+
+        function applyRichWrap(prefix, suffix, label) {
+          if (!activeField) {
+            showToast('먼저 수정할 글자를 드래그(선택)해 주세요.');
+            return;
+          }
+          const el = activeField;
+          const val = el.value;
+          const s = Math.max(0, Math.min(selStart, val.length));
+          const e = Math.max(s, Math.min(selEnd, val.length));
+          const selected = val.slice(s, e);
+          const inner = selected || '강조할 문구';
+          const inserted = `${prefix}${inner}${suffix}`;
+          el.value = val.slice(0, s) + inserted + val.slice(e);
+          el.focus();
+          if (selected) {
+            el.setSelectionRange(s, s + inserted.length);
+            selStart = s;
+            selEnd = s + inserted.length;
+          } else {
+            el.setSelectionRange(s + prefix.length, s + prefix.length + inner.length);
+            selStart = s + prefix.length;
+            selEnd = s + prefix.length + inner.length;
+          }
+          draw();
+          showToast(`${label} 서식을 적용했습니다.`);
+        }
+
+        function clearRichInSelection() {
+          if (!activeField) {
+            showToast('서식을 지울 칸이나 글자를 먼저 선택해 주세요.');
+            return;
+          }
+          const el = activeField;
+          const val = el.value;
+          const s = Math.max(0, Math.min(selStart, val.length));
+          const e = Math.max(s, Math.min(selEnd, val.length));
+          if (e > s) {
+            const clean = stripRichTags(val.slice(s, e));
+            el.value = val.slice(0, s) + clean + val.slice(e);
+            el.focus();
+            el.setSelectionRange(s, s + clean.length);
+            selStart = s;
+            selEnd = s + clean.length;
+          } else {
+            el.value = stripRichTags(val);
+            el.focus();
+          }
+          draw();
+          showToast('선택 영역의 부분 서식을 지웠습니다.');
+        }
+
+        document.querySelectorAll('#richBar button').forEach((btn) => {
+          btn.addEventListener('mousedown', (ev) => ev.preventDefault());
+        });
+
+        document.querySelectorAll('[data-rich]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const act = btn.dataset.rich;
+            if (act === 'bold') applyRichWrap('**', '**', '굵게');
+            else if (act === 'big') applyRichWrap('[크게:', ']', '글자 크게');
+            else if (act === 'small') applyRichWrap('[작게:', ']', '글자 작게');
+            else if (act === 'clear') clearRichInSelection();
+          });
+        });
+
+        document.querySelectorAll('[data-rich-color]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const cName = btn.dataset.richColor;
+            applyRichWrap(`[${cName}:`, ']', `${cName} 글자색`);
+          });
+        });
+
+        $('richCustomColor').addEventListener('change', (ev) => {
+          const hex = String(ev.target.value || '#B82925').toUpperCase();
+          applyRichWrap(`[${hex}:`, ']', '선택 색상');
+        });
+      })();
 
       buildTemplates();
       inputs.brand.value = '밀양 삼문동 참교육태권도';
