@@ -728,8 +728,19 @@
     @media (max-width: 1100px) {
       .app { grid-template-columns: 1fr; }
       .panel { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--line); }
-      .stage { padding: 14px; align-items: flex-start; }
+      .stage { padding: 14px; align-items: center; overflow-x: hidden; }
     }
+
+    /* 핸드폰 화면 폭에 맞춰 A4 미리보기를 통째로 축소 (인쇄·PNG는 원래 크기 그대로) */
+    .stage .a4-paper { zoom: var(--paper-fit, 1); }
+    @media print {
+      .stage .a4-paper { zoom: 1; }
+    }
+
+    /* 숨김 처리는 다른 display 규칙보다 항상 우선 (사진 자리 깨짐 방지) */
+    .hidden,
+    .cover-photo-img.hidden,
+    .a4-paper.hidden { display: none; }
   </style>
 </head>
 <body>
@@ -2150,6 +2161,25 @@
       } else {
         applyTemplate(TEMPLATES[2]);
       }
+    })();
+
+    // 핸드폰·태블릿: A4(210mm ≈ 794px) 미리보기를 화면 폭에 맞춰 축소
+    (function setupPaperFit() {
+      const stage = document.querySelector('.stage');
+      const PAPER_PX = 210 * 96 / 25.4;
+      function fitPapers() {
+        const cs = getComputedStyle(stage);
+        const avail = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        const fit = avail > 0 && avail < PAPER_PX ? Math.max(0.3, avail / PAPER_PX) : 1;
+        stage.style.setProperty('--paper-fit', fit.toFixed(4));
+      }
+      let t = 0;
+      window.addEventListener('resize', () => {
+        clearTimeout(t);
+        t = setTimeout(fitPapers, 120);
+      });
+      window.addEventListener('orientationchange', () => setTimeout(fitPapers, 250));
+      fitPapers();
     })();
   </script>
 </body>
