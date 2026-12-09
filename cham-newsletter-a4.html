@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>참교육태권도 A4 가정통신문 인쇄·PDF 제작기 v2</title>
+  <title>참교육태권도 A4 가정통신문 인쇄·PDF 제작기 v2.1</title>
   <style>
     :root {
       --ink: #171717;
@@ -12,6 +12,10 @@
       --warm: #F6F3EC;
       --line: #D4CFC5;
       --stamp: #B82925;
+      --doc-size: 13px;
+      --doc-body-weight: 400;
+      --doc-title-weight: 800;
+      --photo-height: 48mm;
     }
 
     * { box-sizing: border-box; }
@@ -26,11 +30,10 @@
 
     .app {
       display: grid;
-      grid-template-columns: 370px 1fr;
+      grid-template-columns: 380px 1fr;
       min-height: 100vh;
     }
 
-    /* 좌측 편집기 */
     .panel {
       background: #FFFFFF;
       border-right: 1px solid var(--line);
@@ -62,11 +65,10 @@
       color: var(--stamp);
     }
 
-    .preset-row {
+    .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      margin-bottom: 12px;
     }
 
     .opt-btn {
@@ -81,7 +83,9 @@
       cursor: pointer;
     }
 
-    .opt-btn:hover {
+    .opt-btn:hover { border-color: var(--ink); }
+
+    .opt-btn.active {
       background: var(--ink);
       color: #FFFFFF;
       border-color: var(--ink);
@@ -96,11 +100,19 @@
     }
 
     label {
-      display: block;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       font-size: 11.5px;
       font-weight: 800;
       margin-bottom: 4px;
       color: var(--ink);
+    }
+
+    .label-val {
+      font-size: 11px;
+      color: var(--stamp);
+      font-variant-numeric: tabular-nums;
     }
 
     input[type="text"], textarea {
@@ -117,6 +129,42 @@
 
     textarea { resize: vertical; }
     input:focus, textarea:focus { outline: none; border-color: var(--ink); }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+
+    .photo-box {
+      border: 1px solid var(--line);
+      background: #FAF9F6;
+      padding: 10px;
+      border-radius: 3px;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .photo-btn-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+    }
+
+    .btn-danger-mini {
+      border: 1px solid #C83E37;
+      background: #FFFFFF;
+      color: #C83E37;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .btn-danger-mini:hover { background: #C83E37; color: #FFFFFF; }
 
     .toggle-box {
       display: flex;
@@ -206,13 +254,12 @@
       min-height: 297mm;
       background: #FFFFFF;
       box-shadow: 0 12px 32px rgba(23, 23, 23, 0.14);
-      padding: 14mm 15mm;
+      padding: 13mm 15mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    /* 실제 인쇄 편집 스타일 */
     .masthead {
       border-top: 3px solid var(--ink);
       border-bottom: 1px solid var(--ink);
@@ -220,7 +267,7 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .masthead-sub {
@@ -234,7 +281,7 @@
     .masthead-title {
       margin: 0;
       font-size: 21px;
-      font-weight: 900;
+      font-weight: var(--doc-title-weight);
       letter-spacing: 0.02em;
     }
 
@@ -249,27 +296,51 @@
     .masthead-meta strong { color: var(--ink); }
 
     .doc-headline {
-      margin: 0 0 14px 0;
-      font-size: 20px;
-      font-weight: 900;
+      margin: 0 0 12px 0;
+      font-size: calc(var(--doc-size) + 6px);
+      font-weight: var(--doc-title-weight);
       line-height: 1.35;
       letter-spacing: -0.02em;
-      padding-bottom: 10px;
+      padding-bottom: 9px;
       border-bottom: 1px solid var(--line);
     }
 
     .doc-body {
-      font-size: 13px;
-      line-height: 1.8;
+      font-size: var(--doc-size);
+      font-weight: var(--doc-body-weight);
+      line-height: 1.78;
       white-space: pre-line;
-      margin: 0 0 18px 0;
+      margin: 0 0 14px 0;
       color: #222222;
     }
 
+    .doc-photo-figure {
+      margin: 0 0 14px 0;
+      border: 1px solid var(--ink);
+      padding: 5px;
+      background: #FFFFFF;
+      break-inside: avoid;
+    }
+
+    .doc-photo-img {
+      display: block;
+      width: 100%;
+      height: var(--photo-height);
+      object-fit: cover;
+    }
+
+    .doc-photo-caption {
+      font-size: 11px;
+      color: var(--ink-soft);
+      text-align: center;
+      padding-top: 5px;
+      font-weight: 600;
+    }
+
     .sec-title {
-      font-size: 13px;
-      font-weight: 900;
-      margin: 0 0 8px 0;
+      font-size: calc(var(--doc-size) + 0.5px);
+      font-weight: var(--doc-title-weight);
+      margin: 0 0 7px 0;
       letter-spacing: 0.02em;
       display: flex;
       align-items: center;
@@ -277,8 +348,8 @@
     }
 
     .sec-mark {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border: 2.5px solid var(--ink);
       display: inline-block;
     }
@@ -286,15 +357,16 @@
     .sched-table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 18px;
-      font-size: 12.5px;
+      margin-bottom: 15px;
+      font-size: calc(var(--doc-size) - 0.5px);
+      font-weight: var(--doc-body-weight);
       border-top: 2px solid var(--ink);
       border-bottom: 1.5px solid var(--ink);
     }
 
     .sched-table th, .sched-table td {
       border-bottom: 1px solid var(--line);
-      padding: 8px 10px;
+      padding: 7px 10px;
       text-align: left;
       line-height: 1.5;
     }
@@ -302,7 +374,7 @@
     .sched-table th {
       width: 24%;
       background: var(--warm);
-      font-weight: 800;
+      font-weight: var(--doc-title-weight);
       color: var(--ink);
       border-right: 1px solid var(--line);
       text-align: center;
@@ -311,23 +383,24 @@
     .check-block {
       border-top: 1.5px solid var(--ink);
       border-bottom: 1px solid var(--line);
-      padding: 12px 2px 10px;
-      margin-bottom: 16px;
+      padding: 10px 2px 9px;
+      margin-bottom: 14px;
     }
 
     .check-list {
       margin: 0;
       padding-left: 18px;
-      font-size: 12.5px;
-      line-height: 1.75;
+      font-size: calc(var(--doc-size) - 0.5px);
+      font-weight: var(--doc-body-weight);
+      line-height: 1.72;
     }
 
     .sign-area {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      margin: 8px 0 14px;
+      gap: 5px;
+      margin: 6px 0 12px;
     }
 
     .sign-date {
@@ -363,10 +436,9 @@
       color: var(--ink-soft);
     }
 
-    /* 절취선 동의서 */
     .consent {
-      margin-top: 14px;
-      padding-top: 12px;
+      margin-top: 12px;
+      padding-top: 11px;
       border-top: 1.5px dashed #71717A;
       position: relative;
       break-inside: avoid;
@@ -386,14 +458,14 @@
     }
 
     .consent h4 {
-      margin: 0 0 6px 0;
+      margin: 0 0 5px 0;
       text-align: center;
       font-size: 13.5px;
-      font-weight: 900;
+      font-weight: var(--doc-title-weight);
     }
 
     .consent p {
-      margin: 0 0 9px 0;
+      margin: 0 0 8px 0;
       text-align: center;
       font-size: 11.5px;
       color: var(--ink-soft);
@@ -407,7 +479,7 @@
 
     .consent-table th, .consent-table td {
       border: 1px solid #71717A;
-      padding: 7px 9px;
+      padding: 6px 9px;
     }
 
     .consent-table th {
@@ -473,43 +545,78 @@
     <aside class="panel">
       <div class="panel-head">
         <h1>A4 가정통신문 제작기</h1>
-        <span>PRINT EDITION</span>
+        <span>v2.1 · PHOTO</span>
       </div>
 
-      <div class="preset-row">
-        <button type="button" class="opt-btn" data-preset="monthly">월간 안내</button>
-        <button type="button" class="opt-btn" data-preset="exam">승급심사</button>
-        <button type="button" class="opt-btn" data-preset="event">방학 특강</button>
+      <div class="fg">
+        <div class="grid-3">
+          <button type="button" class="opt-btn" data-preset="monthly">월간 안내</button>
+          <button type="button" class="opt-btn" data-preset="exam">승급심사</button>
+          <button type="button" class="opt-btn" data-preset="event">방학 특강</button>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label for="inFontSize">
+          <span>글자 크기 조절</span>
+          <span class="label-val" id="outFontSizeVal">13px</span>
+        </label>
+        <input id="inFontSize" type="range" min="11" max="16" step="0.5" value="13" />
+      </div>
+
+      <div class="fg">
+        <label><span>글자 굵기 선택</span></label>
+        <div class="grid-3">
+          <button type="button" class="opt-btn active" data-weight="normal">보통</button>
+          <button type="button" class="opt-btn" data-weight="bold">굵게</button>
+          <button type="button" class="opt-btn" data-weight="heavy">아주 굵게</button>
+        </div>
+      </div>
+
+      <div class="photo-box">
+        <div class="photo-btn-row">
+          <button type="button" class="opt-btn" id="btnPickPhoto">사진 추가 (활동·행사 사진)</button>
+          <button type="button" class="btn-danger-mini hidden" id="btnClearPhoto">제거</button>
+        </div>
+        <input id="inPhotoFile" type="file" accept="image/*" class="hidden" />
+        <div id="photoOptWrap" class="hidden" style="display:grid; gap:7px;">
+          <div class="grid-3">
+            <button type="button" class="opt-btn" data-photosize="36mm">작게</button>
+            <button type="button" class="opt-btn active" data-photosize="48mm">보통</button>
+            <button type="button" class="opt-btn" data-photosize="64mm">크게</button>
+          </div>
+          <input id="inPhotoCaption" type="text" placeholder="사진 설명 (예: 지난달 승급심사 모습)" />
+        </div>
       </div>
 
       <div class="fg row-2">
         <div>
-          <label for="inIssue">발행 호수</label>
+          <label for="inIssue"><span>발행 호수</span></label>
           <input id="inIssue" type="text" />
         </div>
         <div>
-          <label for="inDate">발행 일자</label>
+          <label for="inDate"><span>발행 일자</span></label>
           <input id="inDate" type="text" />
         </div>
       </div>
 
       <div class="fg">
-        <label for="inTitle">제목</label>
+        <label for="inTitle"><span>제목</span></label>
         <input id="inTitle" type="text" />
       </div>
 
       <div class="fg">
-        <label for="inGreeting">인사말 (담백한 합쇼체)</label>
+        <label for="inGreeting"><span>인사말 (담백한 합쇼체)</span></label>
         <textarea id="inGreeting" rows="4"></textarea>
       </div>
 
       <div class="fg">
-        <label for="inTable">일정 표 (항목 | 내용, 한 줄에 하나)</label>
+        <label for="inTable"><span>일정 표 (항목 | 내용, 한 줄에 하나)</span></label>
         <textarea id="inTable" rows="4"></textarea>
       </div>
 
       <div class="fg">
-        <label for="inBullets">준비물 및 안내 (한 줄에 하나)</label>
+        <label for="inBullets"><span>준비물 및 안내 (한 줄에 하나)</span></label>
         <textarea id="inBullets" rows="4"></textarea>
       </div>
 
@@ -519,24 +626,24 @@
       </div>
 
       <div class="fg" id="consentTitleWrap">
-        <label for="inConsentTitle">동의서 제목</label>
+        <label for="inConsentTitle"><span>동의서 제목</span></label>
         <input id="inConsentTitle" type="text" />
       </div>
 
       <div class="fg row-2">
         <div>
-          <label for="inAddress">도장 위치</label>
+          <label for="inAddress"><span>도장 위치</span></label>
           <input id="inAddress" type="text" />
         </div>
         <div>
-          <label for="inPhone">연락처</label>
+          <label for="inPhone"><span>연락처</span></label>
           <input id="inPhone" type="text" />
         </div>
       </div>
 
       <div class="actions">
         <button type="button" class="btn-main" id="btnPrint">A4 인쇄 / PDF 저장</button>
-        <button type="button" class="btn-sub" id="btnDownloadPrintHtml">인쇄용 HTML 파일 저장 (PC Chrome용)</button>
+        <button type="button" class="btn-sub" id="btnDownloadPrintHtml">인쇄용 HTML 파일 저장 (사진 포함)</button>
         <div class="btn-mini-row">
           <button type="button" class="btn-mini" id="btnExport">내용 백업(.json)</button>
           <button type="button" class="btn-mini" id="btnImport">백업 불러오기</button>
@@ -545,7 +652,7 @@
       </div>
 
       <p class="footnote">
-        ※ 미리보기 창에서 인쇄 버튼이 안 열리면 <strong>인쇄용 HTML 파일 저장</strong>을 눌러 PC Chrome에서 연 뒤 <code>Ctrl+P</code>로 PDF 저장하시면 됩니다.
+        ※ Chrome 인쇄 창에서 <strong>PDF로 저장</strong> + <strong>배경 그래픽 체크</strong>하시면 A4 인쇄물 그대로 저장됩니다.
       </p>
     </aside>
 
@@ -565,6 +672,11 @@
 
           <h2 class="doc-headline" id="outTitle"></h2>
           <p class="doc-body" id="outGreeting"></p>
+
+          <figure class="doc-photo-figure hidden" id="outPhotoFigure">
+            <img class="doc-photo-img" id="outPhotoImg" alt="도장 안내 사진" />
+            <figcaption class="doc-photo-caption hidden" id="outPhotoCaption"></figcaption>
+          </figure>
 
           <h3 class="sec-title"><span class="sec-mark"></span>주요 일정</h3>
           <table class="sched-table">
@@ -626,7 +738,13 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'cham_tkd_newsletter_v2';
+      const STORAGE_KEY = 'cham_tkd_newsletter_v21';
+
+      const WEIGHT_MAP = {
+        normal: { body: 400, title: 800 },
+        bold: { body: 600, title: 900 },
+        heavy: { body: 700, title: 900 }
+      };
 
       const PRESETS = {
         monthly: {
@@ -669,7 +787,15 @@
 
       const $ = (id) => document.getElementById(id);
 
+      const styleState = {
+        weight: 'normal',
+        photoHeight: '48mm',
+        photoDataUrl: ''
+      };
+
       const fields = {
+        fontSize: $('inFontSize'),
+        photoCaption: $('inPhotoCaption'),
         issue: $('inIssue'),
         date: $('inDate'),
         title: $('inTitle'),
@@ -690,8 +816,21 @@
         showToast._t = setTimeout(() => el.classList.remove('show'), 2300);
       }
 
+      function syncButtons() {
+        document.querySelectorAll('[data-weight]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.weight === styleState.weight);
+        });
+        document.querySelectorAll('[data-photosize]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.photosize === styleState.photoHeight);
+        });
+      }
+
       function read() {
         return {
+          fontSize: Number(fields.fontSize.value) || 13,
+          weight: styleState.weight,
+          photoHeight: styleState.photoHeight,
+          photoCaption: fields.photoCaption.value,
           issue: fields.issue.value,
           date: fields.date.value,
           title: fields.title.value,
@@ -706,6 +845,10 @@
       }
 
       function apply(d) {
+        styleState.weight = d.weight || 'normal';
+        styleState.photoHeight = d.photoHeight || '48mm';
+        fields.fontSize.value = d.fontSize || 13;
+        fields.photoCaption.value = d.photoCaption || '';
         fields.issue.value = d.issue || '';
         fields.date.value = d.date || '';
         fields.title.value = d.title || '';
@@ -716,11 +859,19 @@
         fields.consentTitle.value = d.consentTitle || '';
         fields.address.value = d.address || '';
         fields.phone.value = d.phone || '';
+        syncButtons();
         render();
       }
 
       function render() {
         const s = read();
+        const w = WEIGHT_MAP[s.weight] || WEIGHT_MAP.normal;
+        document.documentElement.style.setProperty('--doc-size', `${s.fontSize}px`);
+        document.documentElement.style.setProperty('--doc-body-weight', String(w.body));
+        document.documentElement.style.setProperty('--doc-title-weight', String(w.title));
+        document.documentElement.style.setProperty('--photo-height', s.photoHeight);
+
+        $('outFontSizeVal').textContent = `${s.fontSize}px`;
         $('outIssue').textContent = s.issue;
         $('outDate').textContent = s.date;
         $('outSignDate').textContent = s.date;
@@ -729,6 +880,16 @@
         $('outAddress').textContent = s.address;
         $('outPhone').textContent = s.phone;
         $('outConsentTitle').textContent = s.consentTitle;
+
+        // 사진 반영
+        const hasPhoto = Boolean(styleState.photoDataUrl);
+        $('outPhotoFigure').classList.toggle('hidden', !hasPhoto);
+        if (hasPhoto) {
+          $('outPhotoImg').src = styleState.photoDataUrl;
+          const cap = s.photoCaption.trim();
+          $('outPhotoCaption').textContent = cap;
+          $('outPhotoCaption').classList.toggle('hidden', !cap);
+        }
 
         const tbody = $('outTable');
         tbody.innerHTML = '';
@@ -771,20 +932,56 @@
         btn.addEventListener('click', () => {
           const p = PRESETS[btn.dataset.preset];
           if (p) {
-            apply(p);
+            apply({ ...p, fontSize: Number(fields.fontSize.value), weight: styleState.weight, photoHeight: styleState.photoHeight, photoCaption: fields.photoCaption.value });
             showToast('프리셋을 불러왔습니다.');
           }
         });
       });
 
-      $('btnPrint').addEventListener('click', () => {
-        window.print();
+      document.querySelectorAll('[data-weight]').forEach((btn) => {
+        btn.addEventListener('click', () => { styleState.weight = btn.dataset.weight; syncButtons(); render(); });
       });
 
+      document.querySelectorAll('[data-photosize]').forEach((btn) => {
+        btn.addEventListener('click', () => { styleState.photoHeight = btn.dataset.photosize; syncButtons(); render(); });
+      });
+
+      // 사진 불러오기 & 제거
+      $('btnPickPhoto').addEventListener('click', () => $('inPhotoFile').click());
+      $('inPhotoFile').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          styleState.photoDataUrl = String(reader.result);
+          $('btnClearPhoto').classList.remove('hidden');
+          $('photoOptWrap').classList.remove('hidden');
+          $('btnPickPhoto').textContent = '다른 사진으로 바꾸기';
+          render();
+          showToast('사진을 추가했습니다.');
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+
+      $('btnClearPhoto').addEventListener('click', () => {
+        styleState.photoDataUrl = '';
+        $('btnClearPhoto').classList.add('hidden');
+        $('photoOptWrap').classList.add('hidden');
+        $('btnPickPhoto').textContent = '사진 추가 (활동·행사 사진)';
+        render();
+        showToast('사진을 제거했습니다.');
+      });
+
+      $('btnPrint').addEventListener('click', () => window.print());
+
       $('btnDownloadPrintHtml').addEventListener('click', () => {
+        const s = read();
+        const w = WEIGHT_MAP[s.weight] || WEIGHT_MAP.normal;
         const paperHtml = $('a4Paper').outerHTML;
         const styles = document.querySelector('style').textContent;
-        const doc = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${read().title}</title><style>${styles} body{background:#fff;padding:0;margin:0;} .a4-paper{margin:0 auto;box-shadow:none;}</style></head><body>${paperHtml}</body></html>`;
+        const rootVars = `:root{--doc-size:${s.fontSize}px;--doc-body-weight:${w.body};--doc-title-weight:${w.title};--photo-height:${s.photoHeight};}`;
+        const doc = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${s.title}</title><style>${styles}${rootVars} body{background:#fff;padding:0;margin:0;} .a4-paper{margin:0 auto;box-shadow:none;}</style></head><body>${paperHtml}</body></html>`;
         const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -794,7 +991,7 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast('인쇄용 HTML 파일을 저장했습니다. Chrome에서 열어 Ctrl+P 하세요.');
+        showToast('인쇄용 HTML 파일을 저장했습니다.');
       });
 
       $('btnExport').addEventListener('click', () => {
