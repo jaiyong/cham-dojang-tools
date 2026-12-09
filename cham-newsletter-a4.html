@@ -24,17 +24,23 @@
 
     * { box-sizing: border-box; }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       margin: 0;
       font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
       background: #E7E3DB;
       color: var(--ink);
       word-break: keep-all;
+      -webkit-text-size-adjust: 100%;
     }
 
     .app {
       display: grid;
-      grid-template-columns: 395px 1fr;
+      grid-template-columns: 395px minmax(0, 1fr);
       min-height: 100vh;
     }
 
@@ -305,7 +311,8 @@
       flex-direction: column;
       align-items: center;
       gap: 22px;
-      overflow-x: auto;
+      min-width: 0;
+      overflow-x: hidden;
     }
 
     .page-label {
@@ -316,17 +323,31 @@
       margin-bottom: -14px;
     }
 
-    .a4-paper {
-      width: 210mm;
-      height: 297mm;
+    .paper-scaler {
+      width: var(--scaled-w, 794px);
+      height: var(--scaled-h, 1123px);
+      position: relative;
+      overflow: hidden;
       background: #FFFFFF;
       box-shadow: 0 12px 32px rgba(23, 32, 48, 0.14);
-      padding: 12mm 14mm;
+      flex-shrink: 0;
+    }
+
+    .a4-paper {
+      width: 794px;
+      height: 1123px;
+      background: #FFFFFF;
+      padding: 45px 53px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
       position: relative;
+    }
+
+    .paper-scaler > .a4-paper {
+      transform: scale(var(--paper-scale, 1));
+      transform-origin: top left;
     }
 
     /* 1페이지 표지 전용 스타일 */
@@ -704,41 +725,48 @@
     }
 
     @media print {
-      body { background: #FFFFFF; }
+      html, body { background: #FFFFFF; overflow: visible; }
       .panel, .toast, .page-label { display: none; }
       .app { display: block; }
-      .stage { padding: 0; gap: 0; display: block; }
-      .a4-paper {
+      .stage { padding: 0; gap: 0; display: block; overflow: visible; }
+      .paper-scaler {
         width: 210mm;
         height: 297mm;
+        overflow: visible;
         box-shadow: none;
-        margin: 0;
         page-break-after: always;
         break-after: page;
+      }
+      .paper-scaler:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .paper-scaler.hidden { display: none; }
+      .paper-scaler > .a4-paper {
+        width: 210mm;
+        height: 297mm;
+        padding: 12mm 14mm;
+        transform: none;
+        box-shadow: none;
+        margin: 0;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      .a4-paper:last-of-type {
-        page-break-after: auto;
-        break-after: auto;
+      .paper-scaler > .a4-paper.cover-paper {
+        padding: 0;
       }
       .a4-paper.hidden { display: none; }
     }
 
     @media (max-width: 1100px) {
-      .app { grid-template-columns: 1fr; }
+      .app { grid-template-columns: minmax(0, 1fr); }
       .panel { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--line); }
-      .stage { padding: 14px; align-items: center; overflow-x: hidden; }
-    }
-
-    /* 핸드폰 화면 폭에 맞춰 A4 미리보기를 통째로 축소 (인쇄·PNG는 원래 크기 그대로) */
-    .stage .a4-paper { zoom: var(--paper-fit, 1); }
-    @media print {
-      .stage .a4-paper { zoom: 1; }
+      .stage { padding: 14px 10px 32px; align-items: center; overflow-x: hidden; }
     }
 
     /* 숨김 처리는 다른 display 규칙보다 항상 우선 (사진 자리 깨짐 방지) */
     .hidden,
+    .paper-scaler.hidden,
     .cover-photo-img.hidden,
     .a4-paper.hidden { display: none; }
   </style>
@@ -748,7 +776,7 @@
     <aside class="panel">
       <div class="panel-head">
         <h1>참교육태권도 A4 가정통신문</h1>
-        <span>v3.0 · 1P/2P · PNG</span>
+        <span>v3.1 · 모바일/PC 맞춤</span>
       </div>
 
       <!-- 페이지 구성 선택 -->
@@ -942,37 +970,40 @@
     <!-- 우측 A4 미리보기 -->
     <main class="stage">
       <div class="page-label hidden" id="coverLabel">PAGE 1 · 표지 (A4)</div>
-      <article class="a4-paper cover-paper hidden" id="coverPaper">
-        <header class="cover-top-band">
-          <span class="cover-brand">참교육태권도 · CHAM EDU TAEKWONDO</span>
-          <span class="cover-kicker" id="outCoverKicker"></span>
-        </header>
+      <div class="paper-scaler hidden" id="coverWrap">
+        <article class="a4-paper cover-paper hidden" id="coverPaper">
+          <header class="cover-top-band">
+            <span class="cover-brand">참교육태권도 · CHAM EDU TAEKWONDO</span>
+            <span class="cover-kicker" id="outCoverKicker"></span>
+          </header>
 
-        <div class="cover-body">
-          <div>
-            <p class="cover-sub" id="outCoverSub"></p>
-            <h2 class="cover-title" id="outCoverTitle"></h2>
-            <p class="cover-summary" id="outCoverSummary"></p>
-          </div>
-
-          <div class="cover-photo-frame">
-            <img class="cover-photo-img hidden" id="outCoverPhotoImg" alt="표지 대표 사진" />
-            <div class="cover-photo-empty" id="outCoverPhotoEmpty">
-              좌측 <strong>표지 대표 사진 불러오기</strong>에서<br />도장 수련·행사 사진을 넣으시면<br />이 영역에 깔끔하게 들어갑니다.
+          <div class="cover-body">
+            <div>
+              <p class="cover-sub" id="outCoverSub"></p>
+              <h2 class="cover-title" id="outCoverTitle"></h2>
+              <p class="cover-summary" id="outCoverSummary"></p>
             </div>
+
+            <div class="cover-photo-frame">
+              <img class="cover-photo-img hidden" id="outCoverPhotoImg" alt="표지 대표 사진" />
+              <div class="cover-photo-empty" id="outCoverPhotoEmpty">
+                좌측 <strong>표지 대표 사진 불러오기</strong>에서<br />도장 수련·행사 사진을 넣으시면<br />이 영역에 깔끔하게 들어갑니다.
+              </div>
+            </div>
+
+            <div class="cover-info-box" id="outCoverInfo"></div>
           </div>
 
-          <div class="cover-info-box" id="outCoverInfo"></div>
-        </div>
-
-        <footer class="cover-footer">
-          <span id="outCoverBrand">경남 밀양시 삼문동 참교육태권도장</span>
-          <span id="outCoverPhone">문의 055-000-0000</span>
-        </footer>
-      </article>
+          <footer class="cover-footer">
+            <span id="outCoverBrand">경남 밀양시 삼문동 참교육태권도장</span>
+            <span id="outCoverPhone">문의 055-000-0000</span>
+          </footer>
+        </article>
+      </div>
 
       <div class="page-label" id="detailLabel">PAGE 1 · 가정통신문 (A4)</div>
-      <article class="a4-paper" id="a4Paper">
+      <div class="paper-scaler" id="detailWrap">
+        <article class="a4-paper" id="a4Paper">
         <div>
           <header class="masthead">
             <div>
@@ -1046,6 +1077,7 @@
           </section>
         </div>
       </article>
+      </div>
     </main>
   </div>
 
@@ -1296,6 +1328,7 @@
         const is2p = appState.mode === '2p';
         $('pageTabBar').classList.toggle('hidden', !is2p);
         $('png2pRow').classList.toggle('hidden', !is2p);
+        $('coverWrap').classList.toggle('hidden', !is2p);
         $('coverPaper').classList.toggle('hidden', !is2p);
         $('coverLabel').classList.toggle('hidden', !is2p);
         $('detailLabel').textContent = is2p ? 'PAGE 2 · 상세 안내 (A4)' : 'PAGE 1 · 가정통신문 (A4)';
@@ -2045,7 +2078,7 @@
         const pages = appState.mode === '2p'
           ? `${$('coverPaper').outerHTML}${$('a4Paper').outerHTML}`
           : $('a4Paper').outerHTML;
-        const doc = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${s.title}</title><style>${styles}${vars} body{background:#fff;margin:0;padding:0;} .a4-paper{margin:0 auto;box-shadow:none;}</style></head><body>${pages}</body></html>`;
+        const doc = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${s.title}</title><style>${styles}${vars} html,body{background:#fff;margin:0;padding:0;overflow:visible;} .a4-paper{width:210mm;height:297mm;padding:12mm 14mm;transform:none;margin:0 auto;box-shadow:none;} .a4-paper.cover-paper{padding:0;}</style></head><body>${pages}</body></html>`;
         const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -2163,20 +2196,35 @@
       }
     })();
 
-    // 핸드폰·태블릿: A4(210mm ≈ 794px) 미리보기를 화면 폭에 맞춰 축소
+    // 핸드폰은 화면 폭에 딱 맞게 축소, PC는 넉넉하고 크게 자동 최적화 (iOS Safari·갤럭시·PC 공통)
     (function setupPaperFit() {
       const stage = document.querySelector('.stage');
-      const PAPER_PX = 210 * 96 / 25.4;
+      const PAPER_W = 794;
+      const PAPER_H = 1123;
       function fitPapers() {
         const cs = getComputedStyle(stage);
-        const avail = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-        const fit = avail > 0 && avail < PAPER_PX ? Math.max(0.3, avail / PAPER_PX) : 1;
-        stage.style.setProperty('--paper-fit', fit.toFixed(4));
+        const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+        const isMobile = window.innerWidth <= 1100;
+        const rawW = isMobile
+          ? Math.min(window.innerWidth, stage.clientWidth || window.innerWidth)
+          : (stage.clientWidth || Math.max(320, window.innerWidth - 395));
+        const avail = Math.max(240, rawW - padX);
+        let scale;
+        if (isMobile) {
+          scale = Math.max(0.28, Math.min(1, avail / PAPER_W));
+        } else if (avail < PAPER_W) {
+          scale = Math.max(0.5, avail / PAPER_W);
+        } else {
+          scale = Math.min(1.12, avail / PAPER_W);
+        }
+        stage.style.setProperty('--paper-scale', scale.toFixed(4));
+        stage.style.setProperty('--scaled-w', Math.round(PAPER_W * scale) + 'px');
+        stage.style.setProperty('--scaled-h', Math.round(PAPER_H * scale) + 'px');
       }
       let t = 0;
       window.addEventListener('resize', () => {
         clearTimeout(t);
-        t = setTimeout(fitPapers, 120);
+        t = setTimeout(fitPapers, 100);
       });
       window.addEventListener('orientationchange', () => setTimeout(fitPapers, 250));
       fitPapers();
