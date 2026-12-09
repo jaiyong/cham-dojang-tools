@@ -295,6 +295,7 @@
       margin-top: 6px;
     }
 
+    .sub-grid { display: grid; gap: 6px; }
     .hidden { display: none; }
 
     /* 우측 A4 미리보기 스테이지 */
@@ -807,7 +808,7 @@
             <button type="button" class="btn-danger-mini hidden" id="btnClearCoverPhoto">제거</button>
           </div>
           <input id="inCoverPhotoFile" type="file" accept="image/*" class="hidden" />
-          <div id="coverPhotoCtrl" class="hidden" style="display:grid; gap:6px;">
+          <div id="coverPhotoCtrl" class="sub-grid hidden">
             <div class="row-2">
               <button type="button" class="opt-btn active" data-coverfit="cover">꽉 채우기</button>
               <button type="button" class="opt-btn" data-coverfit="contain">잘림 없이 전체</button>
@@ -834,7 +835,7 @@
             <button type="button" class="btn-danger-mini hidden" id="btnClearPhoto">제거</button>
           </div>
           <input id="inPhotoFile" type="file" accept="image/*" class="hidden" />
-          <div id="photoOptWrap" class="hidden" style="display:grid; gap:7px;">
+          <div id="photoOptWrap" class="sub-grid hidden">
             <label for="inPhotoH">
               <span>사진 높이 (1장 맞춤 조절)</span>
               <span class="label-val" id="outPhotoHVal">44mm</span>
