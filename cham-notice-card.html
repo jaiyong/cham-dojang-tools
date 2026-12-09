@@ -157,6 +157,7 @@
       cursor: pointer;
     }
 
+    .sub-grid { display: grid; gap: 6px; }
     .hidden { display: none; }
 
     .actions {
@@ -275,7 +276,7 @@
           <button type="button" class="btn-danger-mini hidden" id="btnClearPhoto">제거</button>
         </div>
         <input id="inPhotoFile" type="file" accept="image/*" class="hidden" />
-        <div id="photoSizeWrap" class="hidden" style="display:grid; gap:6px;">
+        <div id="photoSizeWrap" class="sub-grid hidden">
           <div class="grid-3">
             <button type="button" class="opt-btn" data-photosize="sm">작게</button>
             <button type="button" class="opt-btn active" data-photosize="md">보통</button>
