@@ -3,19 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>참교육태권도 A4 가정통신문 인쇄·PDF 제작기 v2.1</title>
+  <title>참교육태권도 A4 가정통신문 제작기 v3.0</title>
   <style>
     :root {
-      --ink: #171717;
-      --ink-soft: #52525B;
-      --paper: #FFFFFF;
+      --ink: #172030;
+      --ink-soft: #525B6C;
+      --navy: #1E3A5F;
       --warm: #F6F3EC;
       --line: #D4CFC5;
       --stamp: #B82925;
-      --doc-size: 13px;
+      --accent: #1E3A5F;
+      --accent-soft: #E8F0F8;
+      --doc-size: 12.5px;
       --doc-body-weight: 400;
       --doc-title-weight: 800;
-      --photo-height: 48mm;
+      --photo-height: 44mm;
+      --photo-fit: cover;
+      --photo-pos: 50% 35%;
     }
 
     * { box-sizing: border-box; }
@@ -23,21 +27,22 @@
     body {
       margin: 0;
       font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
-      background: #E8E4DC;
+      background: #E7E3DB;
       color: var(--ink);
       word-break: keep-all;
     }
 
     .app {
       display: grid;
-      grid-template-columns: 380px 1fr;
+      grid-template-columns: 395px 1fr;
       min-height: 100vh;
     }
 
+    /* 좌측 편집 패널 */
     .panel {
       background: #FFFFFF;
       border-right: 1px solid var(--line);
-      padding: 20px;
+      padding: 18px 18px 28px;
       overflow-y: auto;
       max-height: 100vh;
       position: sticky;
@@ -48,9 +53,9 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      padding-bottom: 11px;
+      padding-bottom: 10px;
       border-bottom: 2px solid var(--ink);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .panel-head h1 {
@@ -61,43 +66,14 @@
 
     .panel-head span {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--stamp);
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .opt-btn {
-      border: 1px solid var(--line);
-      background: #FAF9F6;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 8px 6px;
-      border-radius: 3px;
-      cursor: pointer;
-    }
-
-    .opt-btn:hover { border-color: var(--ink); }
-
-    .opt-btn.active {
-      background: var(--ink);
-      color: #FFFFFF;
-      border-color: var(--ink);
     }
 
     .fg { margin-bottom: 11px; }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 
     label {
       display: flex;
@@ -115,68 +91,143 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .opt-btn {
+      border: 1px solid var(--line);
+      background: #FAF9F6;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .opt-btn:hover { border-color: var(--ink); }
+
+    .opt-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1.5px solid var(--navy);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: #FFFFFF;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px 6px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .tpl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      max-height: 175px;
+      overflow-y: auto;
+      padding: 4px;
+      border: 1px solid var(--line);
+      background: #FAF9F6;
+      border-radius: 3px;
+    }
+
+    .tpl-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .tpl-btn.active {
+      border-color: var(--navy);
+      background: #EDF3FA;
+      color: var(--navy);
+    }
+
+    .tpl-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
     input[type="text"], textarea {
       width: 100%;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       padding: 7px 9px;
       border: 1px solid var(--line);
       border-radius: 3px;
       background: #FFFFFF;
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.48;
     }
 
     textarea { resize: vertical; }
-    input:focus, textarea:focus { outline: none; border-color: var(--ink); }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--ink);
-      cursor: pointer;
-    }
+    input:focus, textarea:focus { outline: none; border-color: var(--navy); }
+    input[type="range"] { width: 100%; accent-color: var(--navy); cursor: pointer; }
 
     .photo-box {
       border: 1px solid var(--line);
       background: #FAF9F6;
-      padding: 10px;
+      padding: 9px;
       border-radius: 3px;
       display: grid;
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 11px;
     }
 
-    .photo-btn-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 6px;
-    }
+    .photo-btn-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
 
     .btn-danger-mini {
       border: 1px solid #C83E37;
       background: #FFFFFF;
       color: #C83E37;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 8px 10px;
+      padding: 7px 9px;
       border-radius: 3px;
       cursor: pointer;
     }
-
-    .btn-danger-mini:hover { background: #C83E37; color: #FFFFFF; }
 
     .toggle-box {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 9px 10px;
+      padding: 8px 10px;
       border: 1px solid var(--line);
       border-radius: 3px;
       background: #FAF9F6;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      margin-bottom: 11px;
+      margin-bottom: 10px;
     }
 
     .actions {
@@ -188,37 +239,41 @@
     }
 
     .btn-main {
-      background: var(--ink);
+      background: var(--navy);
       color: #FFFFFF;
       border: none;
       border-radius: 3px;
-      padding: 12px;
+      padding: 11px 12px;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .btn-main:hover { background: #2D2D2D; }
+    .btn-main:hover { background: #162B47; }
+
+    .btn-accent {
+      background: #B82925;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 3px;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
 
     .btn-sub {
       background: #FFFFFF;
       color: var(--ink);
       border: 1.5px solid var(--ink);
       border-radius: 3px;
-      padding: 9px 10px;
+      padding: 9px 8px;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
-    }
-
-    .btn-sub:hover { background: var(--warm); }
-
-    .btn-mini-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
     }
 
     .btn-mini {
@@ -226,9 +281,9 @@
       color: var(--ink);
       border: 1px solid var(--line);
       border-radius: 3px;
-      padding: 8px;
+      padding: 7px;
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -236,89 +291,229 @@
     .footnote {
       font-size: 11px;
       color: var(--ink-soft);
-      line-height: 1.5;
-      margin-top: 8px;
+      line-height: 1.48;
+      margin-top: 6px;
     }
 
-    /* 우측 A4 인쇄물 미리보기 */
+    .hidden { display: none; }
+
+    /* 우측 A4 미리보기 스테이지 */
     .stage {
-      padding: 26px;
+      padding: 24px 20px 44px;
       display: flex;
-      justify-content: center;
-      align-items: flex-start;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
       overflow-x: auto;
+    }
+
+    .page-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      letter-spacing: 0.04em;
+      margin-bottom: -14px;
     }
 
     .a4-paper {
       width: 210mm;
-      min-height: 297mm;
+      height: 297mm;
       background: #FFFFFF;
-      box-shadow: 0 12px 32px rgba(23, 23, 23, 0.14);
-      padding: 13mm 15mm;
+      box-shadow: 0 12px 32px rgba(23, 32, 48, 0.14);
+      padding: 12mm 14mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      overflow: hidden;
+      position: relative;
     }
 
+    /* 1페이지 표지 전용 스타일 */
+    .cover-paper {
+      padding: 0;
+      background: #FFFFFF;
+    }
+
+    .cover-top-band {
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 10mm 15mm 8mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cover-brand {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+
+    .cover-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      padding: 3px 10px;
+    }
+
+    .cover-body {
+      flex: 1;
+      padding: 14mm 16mm 10mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, var(--accent-soft) 0%, #FFFFFF 36%);
+    }
+
+    .cover-sub {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      text-align: center;
+      margin: 0 0 8px 0;
+    }
+
+    .cover-title {
+      font-size: 38px;
+      font-weight: var(--doc-title-weight);
+      color: var(--ink);
+      text-align: center;
+      line-height: 1.24;
+      letter-spacing: -0.03em;
+      margin: 0 0 12px 0;
+      white-space: pre-line;
+    }
+
+    .cover-summary {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin: 0 0 14px 0;
+      white-space: pre-line;
+    }
+
+    .cover-photo-frame {
+      width: 100%;
+      height: 112mm;
+      border: 2px solid var(--accent);
+      background: #F4F2EC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin: 0 auto 14px;
+    }
+
+    .cover-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 35%;
+      display: block;
+    }
+
+    .cover-photo-empty {
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 13px;
+      line-height: 1.7;
+      padding: 20px;
+    }
+
+    .cover-info-box {
+      border-top: 2.5px solid var(--accent);
+      border-bottom: 1.5px solid var(--accent);
+      background: #FFFFFF;
+      padding: 12px 16px;
+      display: grid;
+      gap: 7px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .cover-info-line {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+    }
+
+    .cover-info-key {
+      min-width: 68px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .cover-footer {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 7mm 15mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* 본문(1페이지 간편형 / 2페이지 상세 안내) 스타일 */
     .masthead {
-      border-top: 3px solid var(--ink);
-      border-bottom: 1px solid var(--ink);
-      padding: 10px 0 9px;
+      border-top: 3px solid var(--accent);
+      border-bottom: 1px solid var(--accent);
+      padding: 8px 0 7px;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      margin-bottom: 14px;
+      margin-bottom: 11px;
     }
 
     .masthead-sub {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--stamp);
-      letter-spacing: 0.08em;
-      margin-bottom: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
     }
 
     .masthead-title {
       margin: 0;
-      font-size: 21px;
+      font-size: 19px;
       font-weight: var(--doc-title-weight);
-      letter-spacing: 0.02em;
     }
 
     .masthead-meta {
       text-align: right;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--ink-soft);
-      line-height: 1.5;
+      line-height: 1.45;
       font-variant-numeric: tabular-nums;
     }
 
     .masthead-meta strong { color: var(--ink); }
 
     .doc-headline {
-      margin: 0 0 12px 0;
-      font-size: calc(var(--doc-size) + 6px);
+      margin: 0 0 9px 0;
+      font-size: calc(var(--doc-size) + 5.5px);
       font-weight: var(--doc-title-weight);
-      line-height: 1.35;
+      line-height: 1.32;
       letter-spacing: -0.02em;
-      padding-bottom: 9px;
+      padding-bottom: 7px;
       border-bottom: 1px solid var(--line);
     }
 
     .doc-body {
       font-size: var(--doc-size);
       font-weight: var(--doc-body-weight);
-      line-height: 1.78;
+      line-height: 1.68;
       white-space: pre-line;
-      margin: 0 0 14px 0;
+      margin: 0 0 11px 0;
       color: #222222;
     }
 
     .doc-photo-figure {
-      margin: 0 0 14px 0;
-      border: 1px solid var(--ink);
-      padding: 5px;
-      background: #FFFFFF;
+      margin: 0 0 11px 0;
+      border: 1px solid var(--accent);
+      padding: 4px;
+      background: #FAF9F6;
       break-inside: avoid;
     }
 
@@ -326,54 +521,56 @@
       display: block;
       width: 100%;
       height: var(--photo-height);
-      object-fit: cover;
+      object-fit: var(--photo-fit);
+      object-position: var(--photo-pos);
+      background: #F4F2EC;
     }
 
     .doc-photo-caption {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--ink-soft);
       text-align: center;
-      padding-top: 5px;
+      padding-top: 4px;
       font-weight: 600;
     }
 
     .sec-title {
       font-size: calc(var(--doc-size) + 0.5px);
       font-weight: var(--doc-title-weight);
-      margin: 0 0 7px 0;
-      letter-spacing: 0.02em;
+      margin: 0 0 6px 0;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
+      color: var(--ink);
     }
 
     .sec-mark {
-      width: 9px;
-      height: 9px;
-      border: 2.5px solid var(--ink);
+      width: 8px;
+      height: 8px;
+      border: 2.5px solid var(--accent);
       display: inline-block;
     }
 
     .sched-table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 15px;
+      margin-bottom: 12px;
       font-size: calc(var(--doc-size) - 0.5px);
       font-weight: var(--doc-body-weight);
-      border-top: 2px solid var(--ink);
-      border-bottom: 1.5px solid var(--ink);
+      border-top: 2px solid var(--accent);
+      border-bottom: 1.5px solid var(--accent);
     }
 
     .sched-table th, .sched-table td {
       border-bottom: 1px solid var(--line);
-      padding: 7px 10px;
+      padding: 6px 9px;
       text-align: left;
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     .sched-table th {
       width: 24%;
-      background: var(--warm);
+      background: var(--accent-soft);
       font-weight: var(--doc-title-weight);
       color: var(--ink);
       border-right: 1px solid var(--line);
@@ -381,64 +578,56 @@
     }
 
     .check-block {
-      border-top: 1.5px solid var(--ink);
+      border-top: 1.5px solid var(--accent);
       border-bottom: 1px solid var(--line);
-      padding: 10px 2px 9px;
-      margin-bottom: 14px;
+      padding: 8px 2px 7px;
+      margin-bottom: 10px;
     }
 
     .check-list {
       margin: 0;
-      padding-left: 18px;
+      padding-left: 17px;
       font-size: calc(var(--doc-size) - 0.5px);
       font-weight: var(--doc-body-weight);
-      line-height: 1.72;
+      line-height: 1.62;
     }
 
     .sign-area {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
-      margin: 6px 0 12px;
+      gap: 4px;
+      margin: 4px 0 9px;
     }
 
     .sign-date {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--ink-soft);
       font-variant-numeric: tabular-nums;
     }
 
-    .sign-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .sign-row { display: flex; align-items: center; gap: 9px; }
 
     .sign-name {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 900;
       letter-spacing: 0.16em;
     }
 
-    .stamp-svg {
-      width: 30px;
-      height: 30px;
-      flex-shrink: 0;
-    }
+    .stamp-svg { width: 28px; height: 28px; flex-shrink: 0; }
 
     .contact-bar {
       border-top: 1px solid var(--line);
-      padding-top: 7px;
+      padding-top: 6px;
       display: flex;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--ink-soft);
     }
 
     .consent {
-      margin-top: 12px;
-      padding-top: 11px;
+      margin-top: 10px;
+      padding-top: 9px;
       border-top: 1.5px dashed #71717A;
       position: relative;
       break-inside: avoid;
@@ -451,45 +640,43 @@
       transform: translateX(-50%);
       background: #FFFFFF;
       padding: 0 10px;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--ink-soft);
       letter-spacing: 0.1em;
     }
 
     .consent h4 {
-      margin: 0 0 5px 0;
+      margin: 0 0 4px 0;
       text-align: center;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: var(--doc-title-weight);
     }
 
     .consent p {
-      margin: 0 0 8px 0;
+      margin: 0 0 7px 0;
       text-align: center;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--ink-soft);
     }
 
     .consent-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12px;
+      font-size: 11.5px;
     }
 
     .consent-table th, .consent-table td {
       border: 1px solid #71717A;
-      padding: 6px 9px;
+      padding: 5px 8px;
     }
 
     .consent-table th {
       width: 18%;
-      background: var(--warm);
+      background: var(--accent-soft);
       text-align: center;
       font-weight: 800;
     }
-
-    .hidden { display: none; }
 
     .toast {
       position: fixed;
@@ -512,31 +699,35 @@
 
     @page {
       size: A4 portrait;
-      margin: 12mm;
+      margin: 0;
     }
 
     @media print {
       body { background: #FFFFFF; }
-      .panel, .toast { display: none; }
+      .panel, .toast, .page-label { display: none; }
       .app { display: block; }
-      .stage { padding: 0; display: block; }
+      .stage { padding: 0; gap: 0; display: block; }
       .a4-paper {
-        width: auto;
-        min-height: 271mm;
+        width: 210mm;
+        height: 297mm;
         box-shadow: none;
-        padding: 0;
         margin: 0;
-      }
-      .sched-table th, .consent-table th {
+        page-break-after: always;
+        break-after: page;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
+      .a4-paper:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .a4-paper.hidden { display: none; }
     }
 
-    @media (max-width: 1080px) {
+    @media (max-width: 1100px) {
       .app { grid-template-columns: 1fr; }
       .panel { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--line); }
-      .stage { padding: 14px; justify-content: flex-start; }
+      .stage { padding: 14px; align-items: flex-start; }
     }
   </style>
 </head>
@@ -544,124 +735,236 @@
   <div class="app">
     <aside class="panel">
       <div class="panel-head">
-        <h1>A4 가정통신문 제작기</h1>
-        <span>v2.1 · PHOTO</span>
+        <h1>참교육태권도 A4 가정통신문</h1>
+        <span>v3.0 · 1P/2P · PNG</span>
       </div>
 
+      <!-- 페이지 구성 선택 -->
       <div class="fg">
-        <div class="grid-3">
-          <button type="button" class="opt-btn" data-preset="monthly">월간 안내</button>
-          <button type="button" class="opt-btn" data-preset="exam">승급심사</button>
-          <button type="button" class="opt-btn" data-preset="event">방학 특강</button>
+        <label><span>1. 페이지 구성 선택</span></label>
+        <div class="row-2">
+          <button type="button" class="opt-btn active" data-mode="1p">1페이지 간편형</button>
+          <button type="button" class="opt-btn" data-mode="2p">2페이지 (표지+안내)</button>
         </div>
       </div>
 
+      <!-- 10종 용도별 템플릿 -->
+      <div class="fg">
+        <label><span>2. 용도별 템플릿 10종 (브랜드 통일)</span></label>
+        <div class="tpl-grid" id="tplGrid"></div>
+      </div>
+
+      <!-- 2페이지 모드일 때 페이지별 편집 탭 -->
+      <div class="tab-bar hidden" id="pageTabBar">
+        <button type="button" class="tab-btn active" data-edittab="cover">1페이지 (표지 편집)</button>
+        <button type="button" class="tab-btn" data-edittab="detail">2페이지 (상세 안내)</button>
+      </div>
+
+      <!-- 공통 글자 크기·굵기 -->
       <div class="fg">
         <label for="inFontSize">
-          <span>글자 크기 조절</span>
-          <span class="label-val" id="outFontSizeVal">13px</span>
+          <span>글자 크기</span>
+          <span class="label-val" id="outFontSizeVal">12.5px</span>
         </label>
-        <input id="inFontSize" type="range" min="11" max="16" step="0.5" value="13" />
+        <input id="inFontSize" type="range" min="10.5" max="15" step="0.5" value="12.5" />
       </div>
 
       <div class="fg">
-        <label><span>글자 굵기 선택</span></label>
-        <div class="grid-3">
+        <label><span>글자 굵기</span></label>
+        <div class="row-3">
           <button type="button" class="opt-btn active" data-weight="normal">보통</button>
           <button type="button" class="opt-btn" data-weight="bold">굵게</button>
           <button type="button" class="opt-btn" data-weight="heavy">아주 굵게</button>
         </div>
       </div>
 
-      <div class="photo-box">
-        <div class="photo-btn-row">
-          <button type="button" class="opt-btn" id="btnPickPhoto">사진 추가 (활동·행사 사진)</button>
-          <button type="button" class="btn-danger-mini hidden" id="btnClearPhoto">제거</button>
-        </div>
-        <input id="inPhotoFile" type="file" accept="image/*" class="hidden" />
-        <div id="photoOptWrap" class="hidden" style="display:grid; gap:7px;">
-          <div class="grid-3">
-            <button type="button" class="opt-btn" data-photosize="36mm">작게</button>
-            <button type="button" class="opt-btn active" data-photosize="48mm">보통</button>
-            <button type="button" class="opt-btn" data-photosize="64mm">크게</button>
+      <!-- [탭 1] 1페이지 표지 편집 섹션 (2페이지 모드 전용) -->
+      <div id="coverEditor" class="hidden">
+        <div class="fg row-2">
+          <div>
+            <label for="inCoverKicker"><span>표지 상단 배지</span></label>
+            <input id="inCoverKicker" type="text" />
           </div>
-          <input id="inPhotoCaption" type="text" placeholder="사진 설명 (예: 지난달 승급심사 모습)" />
+          <div>
+            <label for="inCoverSub"><span>소제목 (한 줄)</span></label>
+            <input id="inCoverSub" type="text" />
+          </div>
+        </div>
+
+        <div class="fg">
+          <label for="inCoverTitle"><span>표지 큰 제목 (줄바꿈 가능)</span></label>
+          <textarea id="inCoverTitle" rows="2"></textarea>
+        </div>
+
+        <div class="fg">
+          <label for="inCoverSummary"><span>표지 핵심 문구</span></label>
+          <input id="inCoverSummary" type="text" />
+        </div>
+
+        <div class="photo-box">
+          <div class="photo-btn-row">
+            <button type="button" class="opt-btn" id="btnPickCoverPhoto">표지 대표 사진 불러오기</button>
+            <button type="button" class="btn-danger-mini hidden" id="btnClearCoverPhoto">제거</button>
+          </div>
+          <input id="inCoverPhotoFile" type="file" accept="image/*" class="hidden" />
+          <div id="coverPhotoCtrl" class="hidden" style="display:grid; gap:6px;">
+            <div class="row-2">
+              <button type="button" class="opt-btn active" data-coverfit="cover">꽉 채우기</button>
+              <button type="button" class="opt-btn" data-coverfit="contain">잘림 없이 전체</button>
+            </div>
+            <div class="row-3">
+              <button type="button" class="opt-btn" data-coverpos="50% 15%">얼굴 위쪽</button>
+              <button type="button" class="opt-btn active" data-coverpos="50% 45%">가운데</button>
+              <button type="button" class="opt-btn" data-coverpos="50% 80%">아래쪽</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="fg">
+          <label for="inCoverInfo"><span>표지 하단 핵심 정보 (항목 | 내용)</span></label>
+          <textarea id="inCoverInfo" rows="3"></textarea>
         </div>
       </div>
 
-      <div class="fg row-2">
-        <div>
-          <label for="inIssue"><span>발행 호수</span></label>
-          <input id="inIssue" type="text" />
+      <!-- [탭 2] 본문(1페이지 간편형 또는 2페이지 상세 안내) 편집 섹션 -->
+      <div id="detailEditor">
+        <div class="photo-box">
+          <div class="photo-btn-row">
+            <button type="button" class="opt-btn" id="btnPickPhoto">본문 사진 추가 (잘림 방지 조절)</button>
+            <button type="button" class="btn-danger-mini hidden" id="btnClearPhoto">제거</button>
+          </div>
+          <input id="inPhotoFile" type="file" accept="image/*" class="hidden" />
+          <div id="photoOptWrap" class="hidden" style="display:grid; gap:7px;">
+            <label for="inPhotoH">
+              <span>사진 높이 (1장 맞춤 조절)</span>
+              <span class="label-val" id="outPhotoHVal">44mm</span>
+            </label>
+            <input id="inPhotoH" type="range" min="24" max="75" step="2" value="44" />
+            <div class="row-2">
+              <button type="button" class="opt-btn active" data-photofit="cover">꽉 채우기</button>
+              <button type="button" class="opt-btn" data-photofit="contain">잘림 없이 전체</button>
+            </div>
+            <div class="row-3">
+              <button type="button" class="opt-btn active" data-photopos="50% 20%">위쪽(얼굴)</button>
+              <button type="button" class="opt-btn" data-photopos="50% 50%">가운데</button>
+              <button type="button" class="opt-btn" data-photopos="50% 85%">아래쪽</button>
+            </div>
+            <input id="inPhotoCaption" type="text" placeholder="사진 설명 (예: 지난달 승급심사 모습)" />
+          </div>
         </div>
-        <div>
-          <label for="inDate"><span>발행 일자</span></label>
-          <input id="inDate" type="text" />
+
+        <div class="fg row-2">
+          <div>
+            <label for="inIssue"><span>발행 호수</span></label>
+            <input id="inIssue" type="text" />
+          </div>
+          <div>
+            <label for="inDate"><span>발행 일자</span></label>
+            <input id="inDate" type="text" />
+          </div>
+        </div>
+
+        <div class="fg">
+          <label for="inTitle"><span>안내문 제목</span></label>
+          <input id="inTitle" type="text" />
+        </div>
+
+        <div class="fg">
+          <label for="inGreeting"><span>인사말</span></label>
+          <textarea id="inGreeting" rows="3"></textarea>
+        </div>
+
+        <div class="fg">
+          <label for="inTable"><span>세부 일정·참가비 표 (항목 | 내용)</span></label>
+          <textarea id="inTable" rows="4"></textarea>
+        </div>
+
+        <div class="fg">
+          <label for="inBullets"><span>준비물 및 유의사항 (한 줄에 하나)</span></label>
+          <textarea id="inBullets" rows="3"></textarea>
+        </div>
+
+        <div class="toggle-box">
+          <span>하단 학부모 동의서(절취선) 넣기</span>
+          <input id="inConsent" type="checkbox" checked />
+        </div>
+
+        <div class="fg" id="consentTitleWrap">
+          <label for="inConsentTitle"><span>동의서 제목</span></label>
+          <input id="inConsentTitle" type="text" />
+        </div>
+
+        <div class="fg row-2">
+          <div>
+            <label for="inAddress"><span>도장 위치</span></label>
+            <input id="inAddress" type="text" />
+          </div>
+          <div>
+            <label for="inPhone"><span>연락처</span></label>
+            <input id="inPhone" type="text" />
+          </div>
         </div>
       </div>
 
-      <div class="fg">
-        <label for="inTitle"><span>제목</span></label>
-        <input id="inTitle" type="text" />
-      </div>
-
-      <div class="fg">
-        <label for="inGreeting"><span>인사말 (담백한 합쇼체)</span></label>
-        <textarea id="inGreeting" rows="4"></textarea>
-      </div>
-
-      <div class="fg">
-        <label for="inTable"><span>일정 표 (항목 | 내용, 한 줄에 하나)</span></label>
-        <textarea id="inTable" rows="4"></textarea>
-      </div>
-
-      <div class="fg">
-        <label for="inBullets"><span>준비물 및 안내 (한 줄에 하나)</span></label>
-        <textarea id="inBullets" rows="4"></textarea>
-      </div>
-
-      <div class="toggle-box">
-        <span>하단 학부모 동의서(절취선) 넣기</span>
-        <input id="inConsent" type="checkbox" checked />
-      </div>
-
-      <div class="fg" id="consentTitleWrap">
-        <label for="inConsentTitle"><span>동의서 제목</span></label>
-        <input id="inConsentTitle" type="text" />
-      </div>
-
-      <div class="fg row-2">
-        <div>
-          <label for="inAddress"><span>도장 위치</span></label>
-          <input id="inAddress" type="text" />
-        </div>
-        <div>
-          <label for="inPhone"><span>연락처</span></label>
-          <input id="inPhone" type="text" />
-        </div>
-      </div>
-
+      <!-- 출력 버튼 (이미지 PNG + 모바일 공유 + PDF 인쇄) -->
       <div class="actions">
-        <button type="button" class="btn-main" id="btnPrint">A4 인쇄 / PDF 저장</button>
-        <button type="button" class="btn-sub" id="btnDownloadPrintHtml">인쇄용 HTML 파일 저장 (사진 포함)</button>
-        <div class="btn-mini-row">
-          <button type="button" class="btn-mini" id="btnExport">내용 백업(.json)</button>
-          <button type="button" class="btn-mini" id="btnImport">백업 불러오기</button>
+        <button type="button" class="btn-accent" id="btnSavePng">이미지(PNG)로 저장 / 카톡 공유</button>
+        <div class="row-2 hidden" id="png2pRow">
+          <button type="button" class="btn-sub" id="btnSaveCoverPng">1P 표지 PNG</button>
+          <button type="button" class="btn-sub" id="btnSaveDetailPng">2P 안내 PNG</button>
+        </div>
+        <button type="button" class="btn-main" id="btnPrint">A4 PDF 인쇄 / 저장 (1장·2장 정확 맞춤)</button>
+        <div class="row-3">
+          <button type="button" class="btn-mini" id="btnHtmlSave">인쇄용 HTML</button>
+          <button type="button" class="btn-mini" id="btnExport">JSON 백업</button>
+          <button type="button" class="btn-mini" id="btnImport">불러오기</button>
         </div>
         <input id="fileImport" type="file" accept=".json" class="hidden" />
       </div>
 
       <p class="footnote">
-        ※ Chrome 인쇄 창에서 <strong>PDF로 저장</strong> + <strong>배경 그래픽 체크</strong>하시면 A4 인쇄물 그대로 저장됩니다.
+        ※ 핸드폰에서는 빨간 <strong>이미지(PNG)로 저장 / 카톡 공유</strong> 버튼을 누르면 사진첩 저장 및 단톡방 전송이 바로 됩니다. 인쇄 시 페이지 넘침 없이 정확히 A4 1장(또는 2장)에 맞춰집니다.
       </p>
     </aside>
 
+    <!-- 우측 A4 미리보기 -->
     <main class="stage">
+      <div class="page-label hidden" id="coverLabel">PAGE 1 · 표지 (A4)</div>
+      <article class="a4-paper cover-paper hidden" id="coverPaper">
+        <header class="cover-top-band">
+          <span class="cover-brand">참교육태권도 · CHAM EDU TAEKWONDO</span>
+          <span class="cover-kicker" id="outCoverKicker"></span>
+        </header>
+
+        <div class="cover-body">
+          <div>
+            <p class="cover-sub" id="outCoverSub"></p>
+            <h2 class="cover-title" id="outCoverTitle"></h2>
+            <p class="cover-summary" id="outCoverSummary"></p>
+          </div>
+
+          <div class="cover-photo-frame">
+            <img class="cover-photo-img hidden" id="outCoverPhotoImg" alt="표지 대표 사진" />
+            <div class="cover-photo-empty" id="outCoverPhotoEmpty">
+              좌측 <strong>표지 대표 사진 불러오기</strong>에서<br />도장 수련·행사 사진을 넣으시면<br />이 영역에 깔끔하게 들어갑니다.
+            </div>
+          </div>
+
+          <div class="cover-info-box" id="outCoverInfo"></div>
+        </div>
+
+        <footer class="cover-footer">
+          <span id="outCoverBrand">경남 밀양시 삼문동 참교육태권도장</span>
+          <span id="outCoverPhone">문의 055-000-0000</span>
+        </footer>
+      </article>
+
+      <div class="page-label" id="detailLabel">PAGE 1 · 가정통신문 (A4)</div>
       <article class="a4-paper" id="a4Paper">
         <div>
           <header class="masthead">
             <div>
-              <div class="masthead-sub">밀양 삼문동 · 바른 인성 · 즐거운 수련</div>
+              <div class="masthead-sub" id="outBrandSub">밀양 삼문동 · 바른 인성 · 즐거운 수련</div>
               <h1 class="masthead-title">참교육태권도 가정통신문</h1>
             </div>
             <div class="masthead-meta">
@@ -678,13 +981,13 @@
             <figcaption class="doc-photo-caption hidden" id="outPhotoCaption"></figcaption>
           </figure>
 
-          <h3 class="sec-title"><span class="sec-mark"></span>주요 일정</h3>
+          <h3 class="sec-title"><span class="sec-mark"></span>주요 일정 및 안내</h3>
           <table class="sched-table">
             <tbody id="outTable"></tbody>
           </table>
 
           <div class="check-block">
-            <h3 class="sec-title"><span class="sec-mark"></span>준비물 및 협조 사항</h3>
+            <h3 class="sec-title"><span class="sec-mark"></span>준비물 및 유의사항</h3>
             <ul class="check-list" id="outBullets"></ul>
           </div>
         </div>
@@ -738,7 +1041,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'cham_tkd_newsletter_v21';
+      const STORAGE_KEY = 'cham_tkd_newsletter_v30';
 
       const WEIGHT_MAP = {
         normal: { body: 400, title: 800 },
@@ -746,56 +1049,147 @@
         heavy: { body: 700, title: 900 }
       };
 
-      const PRESETS = {
-        monthly: {
-          issue: '제 2026-12호',
-          date: '2026년 12월 9일',
-          title: '12월 도장 수련 일정 및 겨울철 안내',
-          greeting: '안녕하십니까, 학부모님. 참교육태권도장입니다.\n날씨가 부쩍 추워졌습니다. 환절기 가정에 건강과 평안이 가득하시길 바랍니다.\n12월 주요 수련 일정과 겨울철 복장 안내를 전해 드리니 확인 부탁드립니다.',
-          table: '정기 승급심사 | 12월 18일(금) 각 수련부 정규 시간\n인성 교육 주제 | 스스로 신발·도복 정리하기\n성탄절 휴관 | 12월 25일(금) 휴관 (차량 운행 없음)\n겨울철 복장 | 땀이 식지 않도록 도복 안에 얇은 내복 착용 권장',
-          bullets: '심사 당일에는 도복과 현재 띠를 단정히 챙겨 입혀 보내 주십시오.\n차량 시간 변동이나 결석 시 수업 시작 30분 전까지 문자 부탁드립니다.\n추운 날씨에 아이들이 감기에 걸리지 않도록 개인 물병을 챙겨 보내 주시면 좋습니다.',
-          consent: false,
-          consentTitle: '12월 프로그램 참가 신청서',
-          address: '경남 밀양시 삼문동 참교육태권도장',
-          phone: '문의 055-000-0000'
+      // 참교육태권도 통일 브랜드 10종 용도별 템플릿
+      const TEMPLATES = [
+        {
+          id: 'winter', name: '01. 겨울방학 특강', accent: '#1E3A5F', soft: '#EBF2FA',
+          coverKicker: '행사 안내', coverSub: '함께하는 겨울, 더 특별한 성장!',
+          coverTitle: '겨울방학\n특강 안내', coverSummary: '즐거움과 배움이 가득한 참교육태권도 겨울 특강',
+          coverInfo: '운영기간 | 12월 26일(토) ~ 1월 30일(토)\n준비물 | 도복, 개인 물병, 여벌 양말\n장소 | 참교육태권도장 본관',
+          issue: '특강 안내문', title: '겨울방학 특강 프로그램 운영 안내',
+          greeting: '안녕하십니까, 학부모님. 참교육태권도장입니다.\n겨울방학을 맞아 우리 아이들이 규칙적인 생활과 체력을 함께 기를 수 있는 방학 특강을 마련했습니다.',
+          table: '운영 기간 | 12월 26일(토) ~ 1월 30일(토)\n주요 내용 | 줄넘기 급수반 · 발차기 특훈 · 인성 레크리에이션\n차량 운행 | 정규 수련부와 동일하게 안전 운행\n신청 마감 | 12월 19일(토)까지 하단 신청서 제출',
+          bullets: '도복과 개인 물병(이름표 부착)을 챙겨 보내 주십시오.\n참가 인원 파악을 위해 신청서를 기한 내 제출 부탁드립니다.',
+          consent: true, consentTitle: '겨울방학 특강 참가 신청서'
         },
-        exam: {
-          issue: '승급심사 안내',
-          date: '2026년 12월 9일',
-          title: '12월 정기 승급심사 안내 및 참가 신청서',
-          greeting: '안녕하십니까, 학부모님. 참교육태권도장입니다.\n그동안 도장에서 땀 흘리며 수련한 우리 제자들의 12월 정기 승급심사를 아래와 같이 진행합니다.\n아이들이 자신감을 갖고 실력을 보여줄 수 있도록 가정에서도 따뜻한 격려 부탁드립니다.',
-          table: '심사 일시 | 12월 18일(금) 각 수련부 정규 시간\n심사 장소 | 참교육태권도장 본관 수련실\n심사 종목 | 예절·기본동작·품새·발차기·격파\n신청 마감 | 12월 15일(화)까지 하단 신청서 제출',
-          bullets: '도복과 현재 띠를 반드시 착용하고, 손·발톱을 미리 정리해 주십시오.\n합격한 아이들의 새 띠와 상장은 다음 주 월요일 수련 시간에 전달합니다.\n부득이하게 당일 결석하는 경우 보강 심사를 별도로 진행합니다.',
-          consent: true,
-          consentTitle: '12월 정기 승급심사 참가 신청서',
-          address: '경남 밀양시 삼문동 참교육태권도장',
-          phone: '문의 055-000-0000'
+        {
+          id: 'camp', name: '02. 1박 2일 합숙', accent: '#2E6244', soft: '#EBF4EE',
+          coverKicker: '체험학습', coverSub: '자연을 배우고, 자라는 시간!',
+          coverTitle: '1박 2일\n합숙 안내', coverSummary: '친구들과 함께하는 특별한 추억과 자립심 키우기',
+          coverInfo: '일시 | 12월 19일(토) 18:00 ~ 20일(일) 09:30\n장소 | 참교육태권도장 수련실\n참가비 | 추후 개별 안내',
+          issue: '합숙 안내문', title: '도장 1박 2일 겨울 합숙 캠프 안내 및 동의서',
+          greeting: '안녕하십니까, 학부모님. 참교육태권도장입니다.\n우리 제자들이 친구들과 하룻밤을 함께 보내며 협동심과 배려를 배우는 1박 2일 합숙을 진행합니다.',
+          table: '일시 | 12월 19일(토) 18:00 ~ 12월 20일(일) 09:30\n장소 | 참교육태권도장 본관\n프로그램 | 협동 게임 · 야식 시간 · 영화 감상 · 아침 체조\n신청 마감 | 12월 15일(화)까지 동의서 제출',
+          bullets: '침낭(또는 이불), 세면도구, 잠옷, 여벌 속옷과 양말을 가방에 챙겨 주세요.\n알레르기나 복용 약이 있는 경우 반드시 동의서에 적어 주십시오.',
+          consent: true, consentTitle: '1박 2일 합숙 캠프 참가 동의서'
         },
-        event: {
-          issue: '방학 특강 안내',
-          date: '2026년 12월 9일',
-          title: '겨울방학 특별 체험학습 안내 및 동의서',
-          greeting: '안녕하십니까, 학부모님. 참교육태권도장입니다.\n겨울방학을 맞아 우리 아이들이 친구들과 함께 몸을 움직이며 협동심을 기를 수 있는 체험학습을 마련했습니다.\n안전한 이동과 진행을 위해 지도진이 전 일정 동행합니다.',
-          table: '일시 | 12월 26일(토) 오전 9시 30분 ~ 오후 3시 30분\n집결 | 참교육태권도장 앞 (차량 순차 출발)\n대상 | 참교육태권도 수련생 전체\n마감 | 12월 19일(토)까지 하단 동의서 제출',
-          bullets: '편한 운동복과 운동화, 여벌 양말, 이름 적은 개인 물병을 챙겨 보내 주십시오.\n알레르기나 복용 중인 약이 있다면 동의서 여백이나 문자로 꼭 알려 주십시오.\n당일 활동 사진은 네이버 밴드에 바로 올려 드리겠습니다.',
-          consent: true,
-          consentTitle: '겨울방학 체험학습 참가 동의서',
-          address: '경남 밀양시 삼문동 참교육태권도장',
-          phone: '문의 055-000-0000'
+        {
+          id: 'schedule', name: '03. 월간 주요일정', accent: '#255084', soft: '#EEF4FB',
+          coverKicker: '일정 안내', coverSub: '한눈에 보는 참교육태권도',
+          coverTitle: '12월\n주요 일정', coverSummary: '항상 믿고 맡겨 주셔서 감사합니다',
+          coverInfo: '12/15 | 정기 승급심사 신청 마감\n12/18 | 12월 정기 승급심사\n12/25 | 성탄절 휴관 (차량 운행 없음)',
+          issue: '제 2026-12호', title: '12월 도장 주요 일정 및 겨울철 운영 안내',
+          greeting: '안녕하십니까, 학부모님. 참교육태권도장입니다.\n날씨가 부쩍 추워졌습니다. 12월 도장 주요 일정을 안내해 드리니 가정에서 미리 확인해 주시기 바랍니다.',
+          table: '정기 승급심사 | 12월 18일(금) 각 수련부 정규 시간\n인성 교육 주제 | 스스로 신발·도복 정리하기\n성탄절 휴관 | 12월 25일(금) 휴관 (차량 운행 없음)\n겨울철 복장 | 도복 안에 얇은 내복 착용 권장',
+          bullets: '심사 당일에는 도복과 현재 띠를 단정히 챙겨 입혀 보내 주십시오.\n차량 시간 변동이나 결석 시 수업 30분 전까지 문자 부탁드립니다.',
+          consent: false, consentTitle: '12월 행사 참가 신청서'
+        },
+        {
+          id: 'character', name: '04. 인성교육 안내', accent: '#7A5638', soft: '#F6F1EA',
+          coverKicker: '인성교육', coverSub: '아이의 성장을 응원하는 참교육의 마음',
+          coverTitle: '나를 믿어주는\n한 사람', coverSummary: '작은 용기가 더 큰 성장을 만듭니다',
+          coverInfo: '이달의 덕목 | 감사 인사 · 스스로 정리하기\n실천 기간 | 매월 정규 수련 시간\n가정 연계 | 하루 한 번 아이 칭찬해 주기',
+          issue: '인성 교육지', title: '이달의 인성 교육 주제 및 가정 연계 안내',
+          greeting: '안녕하십니까, 학부모님. 참교육태권도장입니다.\n기술보다 바른 마음을 먼저 세우는 참교육태권도의 이달의 인성 교육 주제를 공유해 드립니다.',
+          table: '이달의 주제 | 감사 인사하기 · 내 물건 스스로 정리하기\n도장 실천 | 수련 전후 큰 소리로 인사 · 신발 가지런히 놓기\n가정 실천 | 잠들기 전 오늘 고마웠던 일 한 가지 나누기',
+          bullets: '가정에서 아이가 스스로 실천했을 때 작은 칭찬 한마디를 건네 주시면 큰 힘이 됩니다.\n도장에서도 매주 칭찬 도장과 격려로 함께 지도하겠습니다.',
+          consent: false, consentTitle: '인성 실천 확인서'
+        },
+        {
+          id: 'party', name: '05. 크리스마스·파티', accent: '#B82925', soft: '#FBEEED',
+          coverKicker: '이벤트', coverSub: '함께하는 즐거움, 더 특별한 하루!',
+          coverTitle: '크리스마스\n파티 안내', coverSummary: '참교육태권도에서 함께하는 행복한 하루',
+          coverInfo: '일시 | 12월 24일(목) 오후 2시 ~ 4시\n장소 | 참교육태권도장 본관\n복장 | 편한 자유복 (빨강·초록 포인트 환영)',
+          issue: '이벤트 안내', title: '참교육태권도 크리스마스 파티 안내',
+          greeting: '안녕하십니까, 학부모님. 참교육태권도장입니다.\n한 해 동안 열심히 수련한 우리 아이들을 위해 즐거운 크리스마스 파티를 준비했습니다.',
+          table: '일시 | 12월 24일(목) 오후 2시 ~ 4시\n내용 | 레크리에이션 · 팀별 미션 게임 · 간식 나눔\n복장 | 활동하기 편한 자유복\n하원 | 행사 종료 후 차량 정상 운행',
+          bullets: '간식 알레르기가 있는 수련생은 사전에 꼭 문자로 알려 주십시오.\n당일 즐거운 사진은 네이버 밴드에 바로 올려 드리겠습니다.',
+          consent: true, consentTitle: '크리스마스 파티 참가 신청서'
+        },
+        {
+          id: 'supplies', name: '06. 준비물 안내', accent: '#1D4E89', soft: '#ECF3FA',
+          coverKicker: '준비물 안내', coverSub: '안전하고 즐거운 수련을 위해 꼭 챙겨 주세요',
+          coverTitle: '수련 준비물\n체크 안내', coverSummary: '미리 확인하면 수업 집중도가 올라가요',
+          coverInfo: '필수 | 도복 · 현재 띠 · 개인 물병\n권장 | 땀 수건 · 얇은 내복(겨울철)\n안전 | 손·발톱 정리 후 등원',
+          issue: '준비물 안내', title: '정규 수련 및 심사 준비물 안내',
+          greeting: '안녕하십니까, 학부모님. 참교육태권도장입니다.\n우리 아이들이 안전하고 쾌적하게 수련할 수 있도록 기본 준비물을 안내해 드립니다.',
+          table: '도복·띠 | 수업 전 단정히 착용 (이름 표기 권장)\n개인 물병 | 위생을 위해 이름 적은 개인 물병 지참\n겨울 복장 | 땀이 식지 않도록 얇은 내복·겉옷 챙기기\n안전 관리 | 손·발톱 짧게 정리, 목걸이·팔찌 미착용',
+          bullets: '분실 방지를 위해 도복 깃과 물병에 아이 이름을 꼭 적어 주세요.\n도복 세탁이나 추가 구매 문의는 언제든 문자 부탁드립니다.',
+          consent: false, consentTitle: '확인서'
+        },
+        {
+          id: 'recruit', name: '07. 신규회원 모집', accent: '#1E3A5F', soft: '#F4F1E8',
+          coverKicker: '모집 안내', coverSub: '지금이 바로 시작할 때!',
+          coverTitle: '신규 수련생\n모집 안내', coverSummary: '바른 인성과 즐거운 수련, 참교육태권도',
+          coverInfo: '대상 | 유치부 · 초등부 · 중등부\n혜택 | 1회 무료 체험 수업 및 상담 가능\n문의 | 밀양 삼문동 참교육태권도 (055-000-0000)',
+          issue: '입관 안내', title: '참교육태권도 신규 수련생 모집 및 체험 안내',
+          greeting: '안녕하십니까, 학부모님. 밀양 삼문동 참교육태권도장입니다.\n아이 눈높이에 맞춘 바른 인성 교육과 즐거운 태권도 수련으로 건강한 성장을 함께합니다.',
+          table: '모집 대상 | 5세 유치부 · 초등부 · 중등부\n지도 강점 | 대한태권도협회 강사 관장님 · 전공 사범님 직접 지도\n체험 수업 | 사전 예약 시 1회 무료 체험 가능\n차량 운행 | 삼문동·미리벌초·푸르지오·리베라움 안전 운행',
+          bullets: '체험 수업 예약은 전화 또는 문자로 편하게 문의해 주세요.\n기존 수련생 소개 시 소정의 환영 선물을 드립니다.',
+          consent: false, consentTitle: '체험 수업 신청서'
+        },
+        {
+          id: 'notice', name: '08. 일반 공지사항', accent: '#2C3E50', soft: '#F0F2F5',
+          coverKicker: '공지사항', coverSub: '학부모님께 안내드립니다',
+          coverTitle: '도장 운영\n공지사항', coverSummary: '일정과 변경 사항을 미리 확인해 주세요',
+          coverInfo: '적용일 | 이번 주부터 적용\n내용 | 차량 운행 및 수련 시간 안내\n문의 | 참교육태권도장 (055-000-0000)',
+          issue: '도장 공지', title: '도장 운영 및 차량 시간 변경 공지',
+          greeting: '안녕하십니까, 학부모님. 참교육태권도장입니다.\n원활한 수련과 안전한 차량 운행을 위해 아래 변경 사항을 안내해 드립니다.',
+          table: '변경 일자 | 이번 주 월요일부터 적용\n변경 내용 | 하원 차량 노선 시간 5분 조정\n유의 사항 | 출발 5분 전 미리 승·하차 위치 대기',
+          bullets: '결석이나 차량 미탑승 시 수업 시작 30분 전까지 꼭 연락 부탁드립니다.\n궁금하신 점은 언제든 도장으로 편하게 문의해 주십시오.',
+          consent: false, consentTitle: '확인서'
+        },
+        {
+          id: 'sportsday', name: '09. 태권도장 운동회', accent: '#C84B31', soft: '#FDF0EC',
+          coverKicker: '체육행사', coverSub: '함께 달리고, 함께 즐기는 신나는 하루!',
+          coverTitle: '태권도장\n운동회 안내', coverSummary: '친구들과 땀 흘리며 만드는 즐거운 추억',
+          coverInfo: '일시 | 12월 20일(일) 오전 10시 ~ 오후 1시\n장소 | 참교육태권도장 본관\n종목 | 청백전 · 줄다리기 · 장애물 릴레이',
+          issue: '운동회 안내', title: '참교육태권도 자체 운동회 안내 및 신청서',
+          greeting: '안녕하십니까, 학부모님. 참교육태권도장입니다.\n우리 아이들이 승패보다 협동과 응원의 즐거움을 경험할 수 있는 도장 운동회를 개최합니다.',
+          table: '일시 | 12월 20일(일) 오전 10시 ~ 오후 1시\n장소 | 참교육태권도장 본관 수련실\n주요 종목 | 청백전 팀 게임 · 장애물 릴레이 · 격파 시범\n신청 마감 | 12월 16일(수)까지 제출',
+          bullets: '편한 운동복과 실내 운동화(또는 맨발), 개인 물병을 준비해 주세요.\n모든 참가 수련생에게 기념 간식과 선물을 증정합니다.',
+          consent: true, consentTitle: '태권도장 운동회 참가 신청서'
+        },
+        {
+          id: 'vision', name: '10. 연간 교육방향', accent: '#1F5C4E', soft: '#EBF4F1',
+          coverKicker: '연간 계획', coverSub: '더 바르게, 더 건강하게!',
+          coverTitle: '2027\n교육방향 안내', coverSummary: '바른 인성 · 올바른 수련 · 건강한 성장',
+          coverInfo: '목표 1 | 품·단 취득 및 기초 체력 향상\n목표 2 | 월별 인성 교육 · 자기주도 습관\n목표 3 | 즐거운 체험 및 발표 기회 확대',
+          issue: '교육 계획', title: '참교육태권도 2027 연간 교육방향 안내',
+          greeting: '안녕하십니까, 학부모님. 참교육태권도장입니다.\n새해를 앞두고 우리 아이들의 몸과 마음을 균형 있게 키우기 위한 연간 교육방향을 안내해 드립니다.',
+          table: '체력·기술 | 기본동작 · 품새 · 발차기 · 줄넘기 체계적 지도\n인성 교육 | 예절 · 배려 · 정리정돈 · 자신감 스피치\n승급·승품 | 정기 승급심사 및 국기원 승품·단 심사 대비\n소통 강화 | 네이버 밴드 활동 공유 및 학부모 정기 상담',
+          bullets: '아이별 성향과 체력에 맞춘 세심한 지도로 즐겁게 성장하도록 돕겠습니다.\n새해에도 가정에 건강과 행복이 가득하시길 기원합니다.',
+          consent: false, consentTitle: '상담 신청서'
         }
-      };
+      ];
 
       const $ = (id) => document.getElementById(id);
 
-      const styleState = {
+      const appState = {
+        mode: '1p',
+        editTab: 'cover',
+        tplId: 'schedule',
         weight: 'normal',
-        photoHeight: '48mm',
-        photoDataUrl: ''
+        photoHeight: 44,
+        photoFit: 'cover',
+        photoPos: '50% 20%',
+        photoDataUrl: '',
+        photoImgObj: null,
+        coverFit: 'cover',
+        coverPos: '50% 45%',
+        coverPhotoUrl: '',
+        coverPhotoImgObj: null
       };
 
       const fields = {
         fontSize: $('inFontSize'),
+        photoH: $('inPhotoH'),
         photoCaption: $('inPhotoCaption'),
+        coverKicker: $('inCoverKicker'),
+        coverSub: $('inCoverSub'),
+        coverTitle: $('inCoverTitle'),
+        coverSummary: $('inCoverSummary'),
+        coverInfo: $('inCoverInfo'),
         issue: $('inIssue'),
         date: $('inDate'),
         title: $('inTitle'),
@@ -813,24 +1207,113 @@
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.remove('show'), 2300);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2500);
       }
 
-      function syncButtons() {
+      function getTpl() {
+        return TEMPLATES.find((t) => t.id === appState.tplId) || TEMPLATES[2];
+      }
+
+      function buildTemplateButtons() {
+        const grid = $('tplGrid');
+        grid.innerHTML = '';
+        TEMPLATES.forEach((tpl) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tpl-btn';
+          btn.dataset.tpl = tpl.id;
+          const dot = document.createElement('span');
+          dot.className = 'tpl-dot';
+          dot.style.background = tpl.accent;
+          const txt = document.createElement('span');
+          txt.textContent = tpl.name;
+          btn.appendChild(dot);
+          btn.appendChild(txt);
+          btn.addEventListener('click', () => {
+            applyTemplate(tpl);
+            showToast(`'${tpl.name}' 템플릿을 적용했습니다.`);
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function applyTemplate(tpl) {
+        appState.tplId = tpl.id;
+        fields.coverKicker.value = tpl.coverKicker;
+        fields.coverSub.value = tpl.coverSub;
+        fields.coverTitle.value = tpl.coverTitle;
+        fields.coverSummary.value = tpl.coverSummary;
+        fields.coverInfo.value = tpl.coverInfo;
+        fields.issue.value = tpl.issue;
+        fields.title.value = tpl.title;
+        fields.greeting.value = tpl.greeting;
+        fields.table.value = tpl.table;
+        fields.bullets.value = tpl.bullets;
+        fields.consent.checked = tpl.consent;
+        fields.consentTitle.value = tpl.consentTitle;
+        syncUI();
+        render();
+      }
+
+      function syncUI() {
+        document.querySelectorAll('[data-mode]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.mode === appState.mode);
+        });
+        document.querySelectorAll('[data-edittab]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.edittab === appState.editTab);
+        });
+        document.querySelectorAll('[data-tpl]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.tpl === appState.tplId);
+        });
         document.querySelectorAll('[data-weight]').forEach((b) => {
-          b.classList.toggle('active', b.dataset.weight === styleState.weight);
+          b.classList.toggle('active', b.dataset.weight === appState.weight);
         });
-        document.querySelectorAll('[data-photosize]').forEach((b) => {
-          b.classList.toggle('active', b.dataset.photosize === styleState.photoHeight);
+        document.querySelectorAll('[data-photofit]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.photofit === appState.photoFit);
         });
+        document.querySelectorAll('[data-photopos]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.photopos === appState.photoPos);
+        });
+        document.querySelectorAll('[data-coverfit]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.coverfit === appState.coverFit);
+        });
+        document.querySelectorAll('[data-coverpos]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.coverpos === appState.coverPos);
+        });
+
+        const is2p = appState.mode === '2p';
+        $('pageTabBar').classList.toggle('hidden', !is2p);
+        $('png2pRow').classList.toggle('hidden', !is2p);
+        $('coverPaper').classList.toggle('hidden', !is2p);
+        $('coverLabel').classList.toggle('hidden', !is2p);
+        $('detailLabel').textContent = is2p ? 'PAGE 2 · 상세 안내 (A4)' : 'PAGE 1 · 가정통신문 (A4)';
+
+        if (is2p) {
+          $('coverEditor').classList.toggle('hidden', appState.editTab !== 'cover');
+          $('detailEditor').classList.toggle('hidden', appState.editTab !== 'detail');
+        } else {
+          $('coverEditor').classList.add('hidden');
+          $('detailEditor').classList.remove('hidden');
+        }
       }
 
-      function read() {
+      function readData() {
         return {
-          fontSize: Number(fields.fontSize.value) || 13,
-          weight: styleState.weight,
-          photoHeight: styleState.photoHeight,
+          mode: appState.mode,
+          tplId: appState.tplId,
+          weight: appState.weight,
+          fontSize: Number(fields.fontSize.value) || 12.5,
+          photoHeight: Number(fields.photoH.value) || 44,
+          photoFit: appState.photoFit,
+          photoPos: appState.photoPos,
+          coverFit: appState.coverFit,
+          coverPos: appState.coverPos,
           photoCaption: fields.photoCaption.value,
+          coverKicker: fields.coverKicker.value,
+          coverSub: fields.coverSub.value,
+          coverTitle: fields.coverTitle.value,
+          coverSummary: fields.coverSummary.value,
+          coverInfo: fields.coverInfo.value,
           issue: fields.issue.value,
           date: fields.date.value,
           title: fields.title.value,
@@ -844,34 +1327,57 @@
         };
       }
 
-      function apply(d) {
-        styleState.weight = d.weight || 'normal';
-        styleState.photoHeight = d.photoHeight || '48mm';
-        fields.fontSize.value = d.fontSize || 13;
-        fields.photoCaption.value = d.photoCaption || '';
-        fields.issue.value = d.issue || '';
-        fields.date.value = d.date || '';
-        fields.title.value = d.title || '';
-        fields.greeting.value = d.greeting || '';
-        fields.table.value = d.table || '';
-        fields.bullets.value = d.bullets || '';
-        fields.consent.checked = Boolean(d.consent);
-        fields.consentTitle.value = d.consentTitle || '';
-        fields.address.value = d.address || '';
-        fields.phone.value = d.phone || '';
-        syncButtons();
-        render();
-      }
-
       function render() {
-        const s = read();
+        const s = readData();
+        const tpl = getTpl();
         const w = WEIGHT_MAP[s.weight] || WEIGHT_MAP.normal;
+
+        document.documentElement.style.setProperty('--accent', tpl.accent);
+        document.documentElement.style.setProperty('--accent-soft', tpl.soft);
         document.documentElement.style.setProperty('--doc-size', `${s.fontSize}px`);
         document.documentElement.style.setProperty('--doc-body-weight', String(w.body));
         document.documentElement.style.setProperty('--doc-title-weight', String(w.title));
-        document.documentElement.style.setProperty('--photo-height', s.photoHeight);
+        document.documentElement.style.setProperty('--photo-height', `${s.photoHeight}mm`);
+        document.documentElement.style.setProperty('--photo-fit', s.photoFit);
+        document.documentElement.style.setProperty('--photo-pos', s.photoPos);
 
         $('outFontSizeVal').textContent = `${s.fontSize}px`;
+        $('outPhotoHVal').textContent = `${s.photoHeight}mm`;
+
+        // 1P 표지 반영
+        $('outCoverKicker').textContent = s.coverKicker;
+        $('outCoverSub').textContent = s.coverSub;
+        $('outCoverTitle').textContent = s.coverTitle;
+        $('outCoverSummary').textContent = s.coverSummary;
+        $('outCoverBrand').textContent = s.address;
+        $('outCoverPhone').textContent = s.phone;
+
+        const hasCoverPhoto = Boolean(appState.coverPhotoUrl);
+        $('outCoverPhotoImg').classList.toggle('hidden', !hasCoverPhoto);
+        $('outCoverPhotoEmpty').classList.toggle('hidden', hasCoverPhoto);
+        if (hasCoverPhoto) {
+          $('outCoverPhotoImg').src = appState.coverPhotoUrl;
+          $('outCoverPhotoImg').style.objectFit = s.coverFit;
+          $('outCoverPhotoImg').style.objectPosition = s.coverPos;
+        }
+
+        const coverInfoBox = $('outCoverInfo');
+        coverInfoBox.innerHTML = '';
+        s.coverInfo.split('\n').filter((l) => l.trim()).forEach((line) => {
+          const parts = line.split('|');
+          const row = document.createElement('div');
+          row.className = 'cover-info-line';
+          const k = document.createElement('span');
+          k.className = 'cover-info-key';
+          k.textContent = (parts[0] || '').trim();
+          const v = document.createElement('span');
+          v.textContent = parts.slice(1).join('|').trim();
+          row.appendChild(k);
+          row.appendChild(v);
+          coverInfoBox.appendChild(row);
+        });
+
+        // 2P / 1P 본문 반영
         $('outIssue').textContent = s.issue;
         $('outDate').textContent = s.date;
         $('outSignDate').textContent = s.date;
@@ -881,11 +1387,10 @@
         $('outPhone').textContent = s.phone;
         $('outConsentTitle').textContent = s.consentTitle;
 
-        // 사진 반영
-        const hasPhoto = Boolean(styleState.photoDataUrl);
+        const hasPhoto = Boolean(appState.photoDataUrl);
         $('outPhotoFigure').classList.toggle('hidden', !hasPhoto);
         if (hasPhoto) {
-          $('outPhotoImg').src = styleState.photoDataUrl;
+          $('outPhotoImg').src = appState.photoDataUrl;
           const cap = s.photoCaption.trim();
           $('outPhotoCaption').textContent = cap;
           $('outPhotoCaption').classList.toggle('hidden', !cap);
@@ -923,65 +1428,573 @@
         }
       }
 
+      // === 순수 Canvas 2D A4 고해상도 PNG 렌더러 (1240 x 1754) ===
+      function cFont(weight, size) {
+        return `${weight} ${size}px "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif`;
+      }
+
+      function wrapText(ctx, text, maxW) {
+        const out = [];
+        String(text || '').split('\n').forEach((para) => {
+          const t = para.trim();
+          if (!t) return;
+          let line = '';
+          for (const word of t.split(' ')) {
+            const test = line ? `${line} ${word}` : word;
+            if (ctx.measureText(test).width <= maxW) {
+              line = test;
+            } else {
+              if (line) out.push(line);
+              line = word;
+            }
+          }
+          if (line) out.push(line);
+        });
+        return out;
+      }
+
+      function drawFittedImage(ctx, img, x, y, w, h, fit, posStr) {
+        ctx.save();
+        ctx.fillStyle = '#F4F2EC';
+        ctx.fillRect(x, y, w, h);
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        ctx.clip();
+
+        const imgR = img.width / img.height;
+        const boxR = w / h;
+        let dw = w, dh = h, dx = x, dy = y;
+        const yAlign = posStr.includes('15%') || posStr.includes('20%') ? 0.18 : (posStr.includes('80%') || posStr.includes('85%') ? 0.82 : 0.5);
+
+        if (fit === 'contain') {
+          if (imgR > boxR) {
+            dw = w; dh = w / imgR; dy = y + (h - dh) / 2;
+          } else {
+            dh = h; dw = h * imgR; dx = x + (w - dw) / 2;
+          }
+        } else {
+          if (imgR > boxR) {
+            dh = h; dw = h * imgR; dx = x - (dw - w) / 2;
+          } else {
+            dw = w; dh = w / imgR; dy = y - (dh - h) * yAlign;
+          }
+        }
+        ctx.drawImage(img, dx, dy, dw, dh);
+        ctx.restore();
+      }
+
+      function renderCoverCanvas() {
+        const s = readData();
+        const tpl = getTpl();
+        const wMap = WEIGHT_MAP[s.weight] || WEIGHT_MAP.normal;
+        const W = 1240, H = 1754;
+        const cv = document.createElement('canvas');
+        cv.width = W; cv.height = H;
+        const ctx = cv.getContext('2d');
+
+        // 배경 그라데이션(은은한 상단 톤)
+        const grad = ctx.createLinearGradient(0, 120, 0, 720);
+        grad.addColorStop(0, tpl.soft);
+        grad.addColorStop(1, '#FFFFFF');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 120, W, 600);
+
+        // 상단 띠
+        ctx.fillStyle = tpl.accent;
+        ctx.fillRect(0, 0, W, 124);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = cFont(900, 26);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('참교육태권도 · CHAM EDU TAEKWONDO', 84, 62);
+
+        ctx.font = cFont(700, 24);
+        ctx.textAlign = 'right';
+        ctx.fillText(s.coverKicker, W - 84, 62);
+
+        // 소제목 · 큰 제목 · 요약
+        let y = 195;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = tpl.accent;
+        ctx.font = cFont(700, 32);
+        ctx.fillText(s.coverSub, W / 2, y);
+        y += 58;
+
+        ctx.fillStyle = '#172030';
+        ctx.font = cFont(wMap.title, 82);
+        wrapText(ctx, s.coverTitle, W - 180).slice(0, 3).forEach((ln) => {
+          ctx.fillText(ln, W / 2, y);
+          y += 102;
+        });
+        y += 14;
+
+        ctx.fillStyle = '#525B6C';
+        ctx.font = cFont(700, 31);
+        ctx.fillText(s.coverSummary, W / 2, y);
+        y += 66;
+
+        // 표지 사진 영역
+        const px = 92, pw = W - 184, ph = 640;
+        if (appState.coverPhotoImgObj) {
+          drawFittedImage(ctx, appState.coverPhotoImgObj, px, y, pw, ph, s.coverFit, s.coverPos);
+        } else {
+          ctx.fillStyle = '#F4F2EC';
+          ctx.fillRect(px, y, pw, ph);
+          ctx.fillStyle = '#71717A';
+          ctx.font = cFont(600, 26);
+          ctx.textBaseline = 'middle';
+          ctx.fillText('참교육태권도 대표 사진 영역', W / 2, y + ph / 2);
+        }
+        ctx.strokeStyle = tpl.accent;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(px, y, pw, ph);
+        y += ph + 48;
+
+        // 하단 핵심 정보 박스
+        const infoLines = s.coverInfo.split('\n').filter((l) => l.trim());
+        ctx.strokeStyle = tpl.accent;
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(px, y); ctx.lineTo(W - px, y); ctx.stroke();
+        y += 26;
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        infoLines.slice(0, 4).forEach((ln) => {
+          const parts = ln.split('|');
+          ctx.fillStyle = tpl.accent;
+          ctx.font = cFont(900, 29);
+          ctx.fillText((parts[0] || '').trim(), px + 16, y);
+          ctx.fillStyle = '#172030';
+          ctx.font = cFont(600, 29);
+          ctx.fillText(parts.slice(1).join('|').trim(), px + 175, y);
+          y += 48;
+        });
+
+        ctx.strokeStyle = tpl.accent;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(px, y + 8); ctx.lineTo(W - px, y + 8); ctx.stroke();
+
+        // 하단 브랜드 바
+        ctx.fillStyle = '#1E3A5F';
+        ctx.fillRect(0, H - 104, W, 104);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = cFont(700, 25);
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'left';
+        ctx.fillText(s.address, 84, H - 52);
+        ctx.textAlign = 'right';
+        ctx.fillText(s.phone, W - 84, H - 52);
+
+        return cv;
+      }
+
+      function renderDetailCanvas() {
+        const s = readData();
+        const tpl = getTpl();
+        const wMap = WEIGHT_MAP[s.weight] || WEIGHT_MAP.normal;
+        const scale = s.fontSize / 12.5;
+        const W = 1240, H = 1754;
+        const cv = document.createElement('canvas');
+        cv.width = W; cv.height = H;
+        const ctx = cv.getContext('2d');
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, W, H);
+
+        const mx = 82, mw = W - mx * 2;
+        let y = 72;
+
+        // 매스트헤드
+        ctx.fillStyle = tpl.accent;
+        ctx.fillRect(mx, y, mw, 6);
+        y += 22;
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = tpl.accent;
+        ctx.font = cFont(800, 20);
+        ctx.fillText('밀양 삼문동 · 바른 인성 · 즐거운 수련', mx, y);
+        y += 28;
+
+        ctx.fillStyle = '#172030';
+        ctx.font = cFont(wMap.title, 40);
+        ctx.fillText('참교육태권도 가정통신문', mx, y);
+
+        ctx.textAlign = 'right';
+        ctx.font = cFont(800, 22);
+        ctx.fillText(s.issue, W - mx, y - 16);
+        ctx.fillStyle = '#525B6C';
+        ctx.font = cFont(600, 21);
+        ctx.fillText(s.date, W - mx, y + 16);
+
+        y += 58;
+        ctx.fillStyle = tpl.accent;
+        ctx.fillRect(mx, y, mw, 2);
+        y += 28;
+
+        // 제목
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#172030';
+        const headSize = Math.round(37 * scale);
+        ctx.font = cFont(wMap.title, headSize);
+        wrapText(ctx, s.title, mw).forEach((ln) => {
+          ctx.fillText(ln, mx, y);
+          y += Math.round(headSize * 1.32);
+        });
+        ctx.fillStyle = '#D4CFC5';
+        ctx.fillRect(mx, y + 4, mw, 2);
+        y += 24;
+
+        // 인사말
+        const bodySize = Math.round(25 * scale);
+        ctx.fillStyle = '#222222';
+        ctx.font = cFont(wMap.body, bodySize);
+        wrapText(ctx, s.greeting, mw).forEach((ln) => {
+          ctx.fillText(ln, mx, y);
+          y += Math.round(bodySize * 1.56);
+        });
+        y += 14;
+
+        // 사진
+        if (appState.photoImgObj) {
+          const ph = Math.round(s.photoHeight * 5.8);
+          drawFittedImage(ctx, appState.photoImgObj, mx + 6, y + 6, mw - 12, ph, s.photoFit, s.photoPos);
+          ctx.strokeStyle = tpl.accent;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(mx, y, mw, ph + 12);
+          y += ph + 20;
+          if (s.photoCaption.trim()) {
+            ctx.fillStyle = '#525B6C';
+            ctx.font = cFont(600, 20);
+            ctx.textAlign = 'center';
+            ctx.fillText(s.photoCaption.trim(), W / 2, y);
+            ctx.textAlign = 'left';
+            y += 30;
+          }
+          y += 8;
+        }
+
+        // 주요 일정 표
+        ctx.fillStyle = '#172030';
+        ctx.font = cFont(wMap.title, Math.round(26 * scale));
+        ctx.fillText('■ 주요 일정 및 안내', mx, y);
+        y += 36;
+
+        ctx.fillStyle = tpl.accent;
+        ctx.fillRect(mx, y, mw, 4);
+        y += 4;
+
+        const rows = s.table.split('\n').filter((l) => l.trim());
+        const thW = 240;
+        const cellFont = Math.round(23 * scale);
+        rows.forEach((line) => {
+          const parts = line.split('|');
+          const k = (parts[0] || '').trim();
+          const v = parts.slice(1).join('|').trim();
+          ctx.font = cFont(wMap.body, cellFont);
+          const vLines = wrapText(ctx, v, mw - thW - 36);
+          const rowH = Math.max(52, vLines.length * Math.round(cellFont * 1.42) + 22);
+
+          ctx.fillStyle = tpl.soft;
+          ctx.fillRect(mx, y, thW, rowH);
+          ctx.fillStyle = '#172030';
+          ctx.font = cFont(wMap.title, cellFont);
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(k, mx + thW / 2, y + rowH / 2);
+
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          ctx.font = cFont(wMap.body, cellFont);
+          let vy = y + 14;
+          vLines.forEach((vl) => {
+            ctx.fillText(vl, mx + thW + 20, vy);
+            vy += Math.round(cellFont * 1.42);
+          });
+
+          ctx.strokeStyle = '#D4CFC5';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(mx + thW, y); ctx.lineTo(mx + thW, y + rowH);
+          ctx.moveTo(mx, y + rowH); ctx.lineTo(mx + mw, y + rowH);
+          ctx.stroke();
+          y += rowH;
+        });
+
+        ctx.fillStyle = tpl.accent;
+        ctx.fillRect(mx, y, mw, 3);
+        y += 28;
+
+        // 준비물 및 유의사항
+        ctx.fillStyle = '#172030';
+        ctx.font = cFont(wMap.title, Math.round(26 * scale));
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('■ 준비물 및 유의사항', mx, y);
+        y += 36;
+
+        ctx.font = cFont(wMap.body, cellFont);
+        s.bullets.split('\n').filter((l) => l.trim()).forEach((b) => {
+          wrapText(ctx, `• ${b.trim()}`, mw - 12).forEach((ln) => {
+            if (y < (s.consent ? 1320 : 1520)) {
+              ctx.fillText(ln, mx + 6, y);
+              y += Math.round(cellFont * 1.5);
+            }
+          });
+        });
+
+        // 하단 서명 + 인장 + 동의서
+        const footBase = s.consent ? 1365 : 1565;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#525B6C';
+        ctx.font = cFont(600, 22);
+        ctx.fillText(s.date, W / 2, footBase);
+
+        ctx.fillStyle = '#172030';
+        ctx.font = cFont(900, 34);
+        ctx.fillText('참 교 육 태 권 도 장', W / 2 - 26, footBase + 36);
+
+        // 인장
+        const sx = W / 2 + 160, sy = footBase + 30;
+        ctx.fillStyle = '#B82925';
+        ctx.fillRect(sx, sy, 48, 48);
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(sx + 4, sy + 4, 40, 40);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = cFont(900, 16);
+        ctx.textBaseline = 'middle';
+        ctx.fillText('참교', sx + 24, sy + 16);
+        ctx.fillText('육관', sx + 24, sy + 33);
+
+        ctx.textBaseline = 'top';
+        ctx.strokeStyle = '#D4CFC5';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(mx, footBase + 92); ctx.lineTo(W - mx, footBase + 92); ctx.stroke();
+
+        ctx.fillStyle = '#525B6C';
+        ctx.font = cFont(600, 20);
+        ctx.textAlign = 'left';
+        ctx.fillText(s.address, mx, footBase + 104);
+        ctx.textAlign = 'right';
+        ctx.fillText(s.phone, W - mx, footBase + 104);
+
+        if (s.consent) {
+          const cy = footBase + 148;
+          ctx.save();
+          ctx.setLineDash([10, 8]);
+          ctx.strokeStyle = '#71717A';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(mx, cy); ctx.lineTo(W - mx, cy); ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = '#172030';
+          ctx.font = cFont(wMap.title, 26);
+          ctx.textAlign = 'center';
+          ctx.fillText(s.consentTitle, W / 2, cy + 16);
+
+          ctx.fillStyle = '#525B6C';
+          ctx.font = cFont(600, 20);
+          ctx.fillText('위 내용을 확인하였으며 우리 아이의 참가(신청)에 동의합니다.', W / 2, cy + 52);
+
+          const ty = cy + 88;
+          const half = mw / 2;
+          ctx.strokeStyle = '#71717A';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(mx, ty, mw, 108);
+          ctx.beginPath();
+          ctx.moveTo(mx, ty + 54); ctx.lineTo(W - mx, ty + 54);
+          ctx.moveTo(mx + 180, ty); ctx.lineTo(mx + 180, ty + 108);
+          ctx.moveTo(mx + half, ty); ctx.lineTo(mx + half, ty + 108);
+          ctx.moveTo(mx + half + 180, ty); ctx.lineTo(mx + half + 180, ty + 108);
+          ctx.stroke();
+
+          ctx.fillStyle = '#172030';
+          ctx.font = cFont(800, 21);
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('수련생 이름', mx + 90, ty + 27);
+          ctx.fillText('수련부 / 띠', mx + half + 90, ty + 27);
+          ctx.fillText('참가 여부', mx + 90, ty + 81);
+          ctx.fillText('학부모 서명', mx + half + 90, ty + 81);
+          ctx.font = cFont(600, 21);
+          ctx.fillText('□ 참가    □ 불참', mx + 180 + (half - 180) / 2, ty + 81);
+        }
+
+        return cv;
+      }
+
+      async function exportCanvasAsPng(cv, filename) {
+        return new Promise((resolve) => {
+          cv.toBlob(async (blob) => {
+            if (!blob) return resolve();
+            const file = new File([blob], filename, { type: 'image/png' });
+            const isMobile = /iPhone|iPad|Android/i.test(navigator.userAgent);
+            if (isMobile && navigator.canShare && navigator.canShare({ files: [file] })) {
+              try {
+                await navigator.share({ files: [file], title: '참교육태권도 가정통신문' });
+                showToast('공유/저장 창을 열었습니다.');
+                return resolve();
+              } catch (err) {
+                if (err && err.name === 'AbortError') return resolve();
+              }
+            }
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast(`${filename} 이미지를 저장했습니다.`);
+            resolve();
+          }, 'image/png');
+        });
+      }
+
+      // 이벤트 연결
       Object.values(fields).forEach((el) => {
         el.addEventListener('input', render);
         el.addEventListener('change', render);
       });
 
-      document.querySelectorAll('[data-preset]').forEach((btn) => {
+      document.querySelectorAll('[data-mode]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const p = PRESETS[btn.dataset.preset];
-          if (p) {
-            apply({ ...p, fontSize: Number(fields.fontSize.value), weight: styleState.weight, photoHeight: styleState.photoHeight, photoCaption: fields.photoCaption.value });
-            showToast('프리셋을 불러왔습니다.');
-          }
+          appState.mode = btn.dataset.mode;
+          syncUI();
+          render();
+          showToast(appState.mode === '2p' ? '2페이지(표지+상세 안내) 모드로 전환했습니다.' : '1페이지 간편형으로 전환했습니다.');
+        });
+      });
+
+      document.querySelectorAll('[data-edittab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          appState.editTab = btn.dataset.edittab;
+          syncUI();
         });
       });
 
       document.querySelectorAll('[data-weight]').forEach((btn) => {
-        btn.addEventListener('click', () => { styleState.weight = btn.dataset.weight; syncButtons(); render(); });
+        btn.addEventListener('click', () => { appState.weight = btn.dataset.weight; syncUI(); render(); });
       });
 
-      document.querySelectorAll('[data-photosize]').forEach((btn) => {
-        btn.addEventListener('click', () => { styleState.photoHeight = btn.dataset.photosize; syncButtons(); render(); });
+      document.querySelectorAll('[data-photofit]').forEach((btn) => {
+        btn.addEventListener('click', () => { appState.photoFit = btn.dataset.photofit; syncUI(); render(); });
       });
 
-      // 사진 불러오기 & 제거
+      document.querySelectorAll('[data-photopos]').forEach((btn) => {
+        btn.addEventListener('click', () => { appState.photoPos = btn.dataset.photopos; syncUI(); render(); });
+      });
+
+      document.querySelectorAll('[data-coverfit]').forEach((btn) => {
+        btn.addEventListener('click', () => { appState.coverFit = btn.dataset.coverfit; syncUI(); render(); });
+      });
+
+      document.querySelectorAll('[data-coverpos]').forEach((btn) => {
+        btn.addEventListener('click', () => { appState.coverPos = btn.dataset.coverpos; syncUI(); render(); });
+      });
+
+      // 본문 사진 업로드
       $('btnPickPhoto').addEventListener('click', () => $('inPhotoFile').click());
       $('inPhotoFile').addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          styleState.photoDataUrl = String(reader.result);
-          $('btnClearPhoto').classList.remove('hidden');
-          $('photoOptWrap').classList.remove('hidden');
-          $('btnPickPhoto').textContent = '다른 사진으로 바꾸기';
-          render();
-          showToast('사진을 추가했습니다.');
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const dataUrl = String(r.result);
+          const img = new Image();
+          img.onload = () => {
+            appState.photoDataUrl = dataUrl;
+            appState.photoImgObj = img;
+            $('btnClearPhoto').classList.remove('hidden');
+            $('photoOptWrap').classList.remove('hidden');
+            $('btnPickPhoto').textContent = '본문 사진 바꾸기';
+            render();
+            showToast('사진을 넣었습니다. 높이·맞춤으로 잘림을 조절해 보세요.');
+          };
+          img.src = dataUrl;
         };
-        reader.readAsDataURL(file);
+        r.readAsDataURL(f);
         e.target.value = '';
       });
 
       $('btnClearPhoto').addEventListener('click', () => {
-        styleState.photoDataUrl = '';
+        appState.photoDataUrl = '';
+        appState.photoImgObj = null;
         $('btnClearPhoto').classList.add('hidden');
         $('photoOptWrap').classList.add('hidden');
-        $('btnPickPhoto').textContent = '사진 추가 (활동·행사 사진)';
+        $('btnPickPhoto').textContent = '본문 사진 추가 (잘림 방지 조절)';
         render();
-        showToast('사진을 제거했습니다.');
+      });
+
+      // 표지 사진 업로드
+      $('btnPickCoverPhoto').addEventListener('click', () => $('inCoverPhotoFile').click());
+      $('inCoverPhotoFile').addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const dataUrl = String(r.result);
+          const img = new Image();
+          img.onload = () => {
+            appState.coverPhotoUrl = dataUrl;
+            appState.coverPhotoImgObj = img;
+            $('btnClearCoverPhoto').classList.remove('hidden');
+            $('coverPhotoCtrl').classList.remove('hidden');
+            $('btnPickCoverPhoto').textContent = '표지 사진 바꾸기';
+            render();
+            showToast('표지 대표 사진을 넣었습니다.');
+          };
+          img.src = dataUrl;
+        };
+        r.readAsDataURL(f);
+        e.target.value = '';
+      });
+
+      $('btnClearCoverPhoto').addEventListener('click', () => {
+        appState.coverPhotoUrl = '';
+        appState.coverPhotoImgObj = null;
+        $('btnClearCoverPhoto').classList.add('hidden');
+        $('coverPhotoCtrl').classList.add('hidden');
+        $('btnPickCoverPhoto').textContent = '표지 대표 사진 불러오기';
+        render();
+      });
+
+      // PNG 저장 버튼
+      $('btnSavePng').addEventListener('click', async () => {
+        const d = new Date().toISOString().slice(0, 10);
+        if (appState.mode === '2p') {
+          await exportCanvasAsPng(renderCoverCanvas(), `참교육태권도_표지1P_${d}.png`);
+          await exportCanvasAsPng(renderDetailCanvas(), `참교육태권도_안내2P_${d}.png`);
+        } else {
+          await exportCanvasAsPng(renderDetailCanvas(), `참교육태권도_가정통신문_${d}.png`);
+        }
+      });
+
+      $('btnSaveCoverPng').addEventListener('click', () => {
+        exportCanvasAsPng(renderCoverCanvas(), `참교육태권도_표지1P_${new Date().toISOString().slice(0, 10)}.png`);
+      });
+
+      $('btnSaveDetailPng').addEventListener('click', () => {
+        exportCanvasAsPng(renderDetailCanvas(), `참교육태권도_안내2P_${new Date().toISOString().slice(0, 10)}.png`);
       });
 
       $('btnPrint').addEventListener('click', () => window.print());
 
-      $('btnDownloadPrintHtml').addEventListener('click', () => {
-        const s = read();
+      $('btnHtmlSave').addEventListener('click', () => {
+        const s = readData();
+        const tpl = getTpl();
         const w = WEIGHT_MAP[s.weight] || WEIGHT_MAP.normal;
-        const paperHtml = $('a4Paper').outerHTML;
         const styles = document.querySelector('style').textContent;
-        const rootVars = `:root{--doc-size:${s.fontSize}px;--doc-body-weight:${w.body};--doc-title-weight:${w.title};--photo-height:${s.photoHeight};}`;
-        const doc = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${s.title}</title><style>${styles}${rootVars} body{background:#fff;padding:0;margin:0;} .a4-paper{margin:0 auto;box-shadow:none;}</style></head><body>${paperHtml}</body></html>`;
+        const vars = `:root{--accent:${tpl.accent};--accent-soft:${tpl.soft};--doc-size:${s.fontSize}px;--doc-body-weight:${w.body};--doc-title-weight:${w.title};--photo-height:${s.photoHeight}mm;--photo-fit:${s.photoFit};--photo-pos:${s.photoPos};}`;
+        const pages = appState.mode === '2p'
+          ? `${$('coverPaper').outerHTML}${$('a4Paper').outerHTML}`
+          : $('a4Paper').outerHTML;
+        const doc = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${s.title}</title><style>${styles}${vars} body{background:#fff;margin:0;padding:0;} .a4-paper{margin:0 auto;box-shadow:none;}</style></head><body>${pages}</body></html>`;
         const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -995,7 +2008,7 @@
       });
 
       $('btnExport').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(read(), null, 2)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify(readData(), null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -1009,21 +2022,54 @@
 
       $('btnImport').addEventListener('click', () => $('fileImport').click());
       $('fileImport').addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
           try {
-            apply(JSON.parse(String(reader.result)));
+            const d = JSON.parse(String(r.result));
+            appState.mode = d.mode || '1p';
+            appState.tplId = d.tplId || 'schedule';
+            appState.weight = d.weight || 'normal';
+            appState.photoFit = d.photoFit || 'cover';
+            appState.photoPos = d.photoPos || '50% 20%';
+            appState.coverFit = d.coverFit || 'cover';
+            appState.coverPos = d.coverPos || '50% 45%';
+            fields.fontSize.value = d.fontSize || 12.5;
+            fields.photoH.value = d.photoHeight || 44;
+            fields.photoCaption.value = d.photoCaption || '';
+            fields.coverKicker.value = d.coverKicker || '';
+            fields.coverSub.value = d.coverSub || '';
+            fields.coverTitle.value = d.coverTitle || '';
+            fields.coverSummary.value = d.coverSummary || '';
+            fields.coverInfo.value = d.coverInfo || '';
+            fields.issue.value = d.issue || '';
+            fields.date.value = d.date || '';
+            fields.title.value = d.title || '';
+            fields.greeting.value = d.greeting || '';
+            fields.table.value = d.table || '';
+            fields.bullets.value = d.bullets || '';
+            fields.consent.checked = Boolean(d.consent);
+            fields.consentTitle.value = d.consentTitle || '';
+            fields.address.value = d.address || '';
+            fields.phone.value = d.phone || '';
+            syncUI();
+            render();
             showToast('백업 파일을 불러왔습니다.');
           } catch (err) {
             console.error(err);
             showToast('올바른 JSON 파일이 아닙니다.');
           }
         };
-        reader.readAsText(file, 'utf-8');
+        r.readAsText(f, 'utf-8');
         e.target.value = '';
       });
+
+      // 초기 세팅
+      buildTemplateButtons();
+      fields.date.value = '2026년 12월 9일';
+      fields.address.value = '경남 밀양시 삼문동 참교육태권도장';
+      fields.phone.value = '문의 055-000-0000';
 
       let saved = null;
       try {
@@ -1032,7 +2078,38 @@
       } catch (err) {
         console.warn('이전 저장본 로드 생략:', err);
       }
-      apply(saved || PRESETS.monthly);
+
+      if (saved) {
+        appState.mode = saved.mode || '1p';
+        appState.tplId = saved.tplId || 'schedule';
+        appState.weight = saved.weight || 'normal';
+        appState.photoFit = saved.photoFit || 'cover';
+        appState.photoPos = saved.photoPos || '50% 20%';
+        appState.coverFit = saved.coverFit || 'cover';
+        appState.coverPos = saved.coverPos || '50% 45%';
+        fields.fontSize.value = saved.fontSize || 12.5;
+        fields.photoH.value = saved.photoHeight || 44;
+        fields.photoCaption.value = saved.photoCaption || '';
+        fields.coverKicker.value = saved.coverKicker || '';
+        fields.coverSub.value = saved.coverSub || '';
+        fields.coverTitle.value = saved.coverTitle || '';
+        fields.coverSummary.value = saved.coverSummary || '';
+        fields.coverInfo.value = saved.coverInfo || '';
+        fields.issue.value = saved.issue || '';
+        fields.date.value = saved.date || '2026년 12월 9일';
+        fields.title.value = saved.title || '';
+        fields.greeting.value = saved.greeting || '';
+        fields.table.value = saved.table || '';
+        fields.bullets.value = saved.bullets || '';
+        fields.consent.checked = Boolean(saved.consent);
+        fields.consentTitle.value = saved.consentTitle || '';
+        fields.address.value = saved.address || '경남 밀양시 삼문동 참교육태권도장';
+        fields.phone.value = saved.phone || '문의 055-000-0000';
+        syncUI();
+        render();
+      } else {
+        applyTemplate(TEMPLATES[2]);
+      }
     })();
   </script>
 </body>
